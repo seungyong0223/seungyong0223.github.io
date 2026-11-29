@@ -1,13 +1,37 @@
-/* css styles */
+/* css styles (사이트 전체 공통) */
 
-/* 한글 웹폰트: Pretendard (dynamic subset → 실제 쓰인 글자만 내려받음) */
+/* ---------- 웹폰트 불러오기 (@import 는 반드시 파일 맨 위, 다른 규칙보다 먼저) ----------
+   - Pretendard     : 한글 sans (dynamic subset → 실제 쓰인 글자만 내려받음). 메뉴·제목용
+   - Source Serif 4 : 영문 본문 serif. 화면용, MathJax 수식(Computer Modern 계열)과 잘 어울림
+   - Noto Serif KR  : 한글 본문 serif. Google Fonts 가 글자 묶음별로 쪼개 제공 → 실제 쓰인 한글만 내려받음 */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&family=Noto+Serif+KR:wght@400;700&display=swap");
 
-/* 폰트 순서: 영문은 테마 기본(Lato) 유지, Lato에 없는 한글 글자만 Pretendard로 대체 */
+/* ---------- 서체 설정: 이 네 줄만 바꾸면 사이트 전체에 반영 ----------
+   서체 목록은 앞에서부터 사용, 그 서체에 없는 글자(예: 한글)는 다음 서체로 넘어감 */
+:root {
+  --site-ui-font: Lato, "Pretendard Variable", Pretendard, -apple-system,
+                  BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
+                  "Malgun Gothic", sans-serif;          /* 메뉴·사이드바·목차·제목 */
+  --site-body-font: "Source Serif 4", "Noto Serif KR", Georgia, serif;   /* 본문 */
+  --site-font-size: 1.0625rem;   /* 본문 크기 17px (1rem = 16px) */
+  --site-line-height: 1.7;       /* 본문 줄간격 */
+}
+
+/* 메뉴·사이드바·목차 등 UI 는 sans */
 body {
-  font-family: Lato, "Pretendard Variable", Pretendard, -apple-system,
-               BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
-               "Malgun Gothic", sans-serif;
+  font-family: var(--site-ui-font);
+}
+
+/* 본문(모든 페이지의 글 영역)은 serif */
+#quarto-document-content {
+  font-family: var(--site-body-font);
+  font-size: var(--site-font-size);
+  line-height: var(--site-line-height);
+}
+/* 제목은 sans 유지 (본문 serif 와 대비) */
+#quarto-document-content :is(h1, h2, h3, h4, h5, h6, .title, .subtitle) {
+  font-family: var(--site-ui-font);
 }
 
 /* body-classes: hide-title 이 지정된 페이지(Notes, Labs 목록)는 제목 영역을 숨김 */
@@ -28,4 +52,11 @@ body.hide-title #title-block-header {
 :lang(ko) {
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/* 긴 디스플레이 수식: 화면 밖으로 넘치지 않고 가로 스크롤 (labs·blog 수식에도 적용) */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
 }

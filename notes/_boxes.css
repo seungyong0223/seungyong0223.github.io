@@ -1,12 +1,13 @@
 /*
-  notes/ 전용 블록 모양 (LaTeX의 \theoremstyle 역할)
-  - notes/_metadata.yml 의 css 로 노트 페이지에만 적용
+  notes/ 전용 스타일 (LaTeX의 preamble + \theoremstyle 역할)
+  - notes/_metadata.yml 의 css 로 노트 페이지에만 적용 (About/Labs/Blog 에는 영향 없음)
   - 원칙: 강조는 최소화. 색은 accent 하나만 사용
       Theorem            → 옅은 박스 (유일한 박스)
       Definition / Lemma / Corollary → 박스 없음, 제목만 굵게 (LaTeX 기본 스타일)
       Example / Remark   → 박스 없음, 제목만 흐리게
       Proof              → 박스 없음, 끝에 ∎
   - 중립색은 글자색(currentColor)을 옅게 섞어 만들어 라이트/다크 모드 모두 자연스럽게 보임
+  - 서체·글자 크기·수식 넘침 방지는 사이트 공통 styles.css 에서 설정
 */
 :root {
   --box-accent: #2c7be5;   /* Theorem 제목 색. 이것만 바꾸면 됨 */
@@ -40,8 +41,16 @@
   opacity: 0.7;
 }
 
-/* ---------- Proof: 끝에 ∎ ---------- */
+/* ---------- Proof: 끝에 □ (LaTeX amsthm 기본 \qedsymbol) ----------
+   글자(□)는 서체마다 크기가 달라서 CSS 로 직접 그림. 크기는 width/height, 선 굵기는 border 로 조절 */
+.proof:not(.remark) {
+  display: flow-root;            /* □ 가 다음 블록으로 튀어나가지 않게 */
+}
 .proof:not(.remark) > p:last-child::after {
-  content: "∎";
+  content: "";
   float: right;
+  width: 0.6em;
+  height: 0.6em;
+  border: 1px solid currentColor;
+  margin: 0.55em 0 0 0.5em;      /* 위쪽 여백으로 글줄 높이에 맞춤 */
 }
