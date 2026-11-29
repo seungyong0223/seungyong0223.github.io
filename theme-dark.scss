@@ -1,0 +1,16 @@
+/* 어두운 모드 테마 보정 (darkly 위에 덮어씀)
+   - 상단 배너: 본문과 같은 배경 + 아래 얇은 선
+   - 포인트 색: 밝은 모드와 같은 계열의 파란색 (어두운 배경에서 잘 보이게 조금 밝게) */
+
+/*-- scss:defaults --*/
+$accent: #6ea8fe;
+
+$link-color: $accent;
+$navbar-bg: #222222;     // darkly 본문 배경과 동일
+$navbar-fg: #dee2e6;
+$navbar-hl: $accent;
+
+/*-- scss:rules --*/
+.navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}

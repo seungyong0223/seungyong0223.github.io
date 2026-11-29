@@ -1,0 +1,16 @@
+/* 밝은 모드 테마 보정 (flatly 위에 덮어씀)
+   - 상단 배너: 흰 배경 + 아래 얇은 선
+   - 포인트 색: 파란색 하나 (링크 = notes 박스 제목 색 #2c7be5) */
+
+/*-- scss:defaults --*/
+$accent: #2c7be5;
+
+$link-color: $accent;
+$navbar-bg: #ffffff;
+$navbar-fg: #343a40;     // 메뉴 글자
+$navbar-hl: $accent;     // 마우스 올림 / 현재 페이지
+
+/*-- scss:rules --*/
+.navbar {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}

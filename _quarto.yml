@@ -84,8 +84,8 @@ website:
 format:
   html:
     theme:
-      light: flatly       # 밝은 모드
-      dark: darkly        # 어두운 모드 (토글 버튼이 자동 생성됨)
+      light: [flatly, theme-light.scss]   # 밝은 모드 (배너·링크 색은 theme-light.scss)
+      dark: [darkly, theme-dark.scss]     # 어두운 모드 (토글 버튼이 자동 생성됨)
     css: styles.css
     toc: true             # 우측 목차
     code-fold: false      # true면 코드 접기

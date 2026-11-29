@@ -2,15 +2,18 @@
   notes/ 전용 스타일 (LaTeX의 preamble + \theoremstyle 역할)
   - notes/_metadata.yml 의 css 로 노트 페이지에만 적용 (About/Labs/Blog 에는 영향 없음)
   - 원칙: 강조는 최소화. 색은 accent 하나만 사용
-      Theorem            → 옅은 박스 (유일한 박스)
-      Definition / Lemma / Corollary → 박스 없음, 제목만 굵게 (LaTeX 기본 스타일)
+      Theorem / Lemma    → 옅은 박스
+      Definition / Corollary → 박스 없음, 제목만 굵게 (LaTeX 기본 스타일)
       Example / Remark   → 박스 없음, 제목만 흐리게
       Proof              → 박스 없음, 끝에 ∎
   - 중립색은 글자색(currentColor)을 옅게 섞어 만들어 라이트/다크 모드 모두 자연스럽게 보임
   - 서체·글자 크기·수식 넘침 방지는 사이트 공통 styles.css 에서 설정
 */
 :root {
-  --box-accent: #2c7be5;   /* Theorem 제목 색. 이것만 바꾸면 됨 */
+  --box-accent: #2c7be5;   /* Theorem·Lemma 제목 색 = 링크 색 (theme-light.scss 의 $accent 와 맞춤) */
+}
+body.quarto-dark {
+  --box-accent: #6ea8fe;   /* 다크 모드용 (theme-dark.scss 의 $accent 와 맞춤) */
 }
 
 /* ---------- 공통: 모든 블록 기본 = 박스 없음 ---------- */
@@ -23,14 +26,14 @@
 
 .theorem .theorem-title { font-weight: 700; }
 
-/* ---------- Theorem: 유일한 박스 (옅은 테두리 + 아주 옅은 배경) ---------- */
-.theorem:not(.definition):not(.lemma):not(.corollary):not(.example) {
+/* ---------- Theorem / Lemma: 박스 (옅은 테두리 + 아주 옅은 배경) ---------- */
+.theorem:not(.definition):not(.corollary):not(.example) {
   border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   background: color-mix(in srgb, currentColor 3%, transparent);
   border-radius: 6px;
   padding: 0.75em 1em;
 }
-.theorem:not(.definition):not(.lemma):not(.corollary):not(.example) .theorem-title {
+.theorem:not(.definition):not(.corollary):not(.example) .theorem-title {
   color: var(--box-accent);
 }
 
