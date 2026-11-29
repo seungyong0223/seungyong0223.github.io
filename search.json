@@ -11,118 +11,159 @@
     ]
   },
   {
-    "objectID": "notes/04-Semiparametric/00-intro.html",
-    "href": "notes/04-Semiparametric/00-intro.html",
-    "title": "Introduction",
+    "objectID": "notes/01-Math/basic-topology.html",
+    "href": "notes/01-Math/basic-topology.html",
+    "title": "Basic Topology of Metric Spaces",
+    "section": "",
+    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\n\nDraft\n…\n\nDefinition 1 (Topology and Topological Space) A topological space is a pair \\((S, \\mathcal{T})\\), where \\(S\\) is a set and \\(\\mathcal{T}\\) is a collection of subsets of \\(S\\) (called open sets) satisfying:\n\n\\(\\varnothing, S \\in \\mathcal{T}\\),\nany union of members of \\(\\mathcal{T}\\) is in \\(\\mathcal{T}\\),\nany finite intersection of members of \\(\\mathcal{T}\\) is in \\(\\mathcal{T}\\).\n\nWe call \\(\\mathcal{T}\\) a topology on \\(S\\). A set \\(F \\subset S\\) is closed if \\(S \\setminus F \\in \\mathcal{T}\\).\n\n\nDefinition 2 (Metric and Metric Spaces) A metric on a set \\(S\\) is a function \\(d: S \\times S \\to [0, \\infty)\\) that satisfies\n\n\\(d(x_1, x_2) = 0\\) if and only if \\(x_1 = x_2\\),\n\\(d(x_1, x_2) = d(x_2, x_1)\\), and\n\\(d(x_1, x_3) \\leq d(x_1, x_2) + d(x_2, x_3)\\),\n\nfor \\(x_1, x_2, x_3 \\in S\\). We call the pair \\((S, d)\\) a metric space.\n\n\nTheorem 1 A metric space \\((S,d)\\) induces a topological space \\((S, \\mathcal{T}_d)\\), where \\[\n\\mathcal{T}_d \\coloneqq \\{E \\subset S : E \\text{ is open with respect to } d\\}.\n\\]\n\n\nDefinition 3 (Openness and Closedness) Let \\((S, d)\\) be a metric space with \\(E \\subset S\\). Then \\(E\\) is said to be open if for every \\(e \\in E\\), there exists an \\(\\epsilon &gt; 0\\) such that \\(\\{x \\in S: d(x, e) &lt; \\epsilon\\} \\subset E\\). The subset \\(E\\) is closed if \\(S \\setminus E\\) is open.\n\n\nRemark. The definitions of openness or closedness in topological spaces are equivalent with ones in metric spaces.\n\n\nDefinition 4 (Closure) Let \\(S\\) be a topological space and \\(A \\subset S\\). The closure \\(\\overline{A}\\) of \\(A\\) is the intersection of all closed subsets of \\(S\\) containing \\(A\\), i.e., the smallest closed set containing \\(A\\).\n\n\nDefinition 5 (Interior) Let \\(S\\) be a topological space and \\(A \\subset S\\). The interior \\(A^\\circ\\) of \\(A\\) is the union of all open subsets of \\(S\\) contained in \\(A\\), i.e., the largest open set contained in \\(A\\).\n\n\nDefinition 6 (Boundary) Let \\(S\\) be a topological space and \\(A \\subset S\\). The boundary \\(\\partial A\\) of \\(A\\) is \\[\n\\partial A = \\overline A \\setminus A^\\circ.\n\\]\n\n\nDefinition 7 (Convergence) Let \\((S, d)\\) be a metric space. A sequence \\(\\{x_n\\}_{n \\in \\mathbb{N}} \\subset S\\) converges to a limit \\(x \\in S\\) if for any \\(\\epsilon &gt; 0\\) there exists \\(N \\in \\mathbb{N}\\) such that \\[\nd(x_n, x) &lt; \\epsilon, \\quad \\forall n \\geq N.\n\\] It is denoted as \\(x_n \\to x\\) (as \\(n \\to \\infty\\)).\n\n\nRemark. In a metric space, a limit is unique.\n\n\nDefinition 8 (Cauchy Sequence) Let \\((S, d)\\) be a metric space. A sequence \\(\\{x_n\\}_{n \\in \\mathbb{N}} \\subset S\\) is called a Cauchy sequence if for any \\(\\epsilon &gt; 0\\), there exists \\(N \\in \\mathbb{N}\\) such that \\[\n\\sup_{m, n \\geq N} d(x_m, x_n) &lt; \\epsilon.\n\\]\n\n\nTheorem 2 Let \\((S, d)\\) be a metric space, and let \\(\\{x_n\\} \\subset S\\) be a sequence.\n\nIf \\(\\{x_n\\}\\) converges, then \\(\\{x_n\\}\\) is a Cauchy sequence.\nIf \\(\\{x_n\\}\\) is a Cauchy sequence and has a convergent subsequence, then \\(\\{x_n\\}\\) converges.\n\n\n\nDefinition 9 (Completeness) A metric space \\((S, d)\\) is complete if every Cauchy sequence in \\(S\\) converges to a point of \\(S\\). A subset \\(E \\subset S\\) is complete if every Cauchy sequence in \\(E\\) converges to a point of \\(E\\).\n\n\nDefinition 10 (Open Cover) Let \\(S\\) be a topological space and \\(E \\subset S\\). An open cover of \\(E\\) is a collection \\(\\{G_\\alpha\\}_{\\alpha \\in I}\\) of open subsets of \\(S\\) such that \\(E \\subset \\bigcup_{\\alpha \\in I} G_\\alpha\\). A subcover is a subcollection \\(\\{G_\\alpha\\}_{\\alpha \\in J}\\), \\(J \\subset I\\), which is still an open cover of \\(E\\).\n\n\nDefinition 11 (Compactness) A topological space \\(S\\) is compact if every open cover has a finite subcover. A subset \\(E \\subset S\\) is compact if every open cover of \\(E\\) has a finite subcover.\n\n\nDefinition 12 (Lindelöf Space) A topological space \\(S\\) is called a Lindelöf space if every open cover has a countable subcover. A subset \\(E \\subset S\\) is Lindelöf if every open cover of \\(E\\) has a countable subcover.\n\n\nDefinition 13 (Countable Set) A set \\(A\\) is countable if there exists an injective map \\(f: A \\to \\mathbb{N}\\). A set that is not countable is uncountable.\n\n\nDefinition 14 (Dense Set) Let \\(S\\) be a topological space. A subset \\(A \\subset S\\) is dense in \\(S\\) if, for the closure \\(\\overline A\\), \\[\n\\overline A = S.\n\\]\n\n\nDefinition 15 (Separability) A topological space \\(S\\) is separable if it contains a countable dense subset. A subset \\(E \\subset S\\) is separable if it contains a countable dense subset \\(D \\subset E\\).\n\n\nTheorem 3 Let \\(S\\) be a topological space. Then, the following hold.\n\nIf \\(S\\) is a compact space, then a closed subset \\(E \\subset S\\) is compact.\nIf \\(S\\) is a Lindelöf space, then a closed subset \\(E \\subset S\\) is Lindelöf.\n\n\n\nTheorem 4 Let \\(S\\) be a metric space. Then, \\(S\\) is separable if and only if \\(S\\) is Lindelöf.\n\n\nDefinition 16 (Boundedness) Let \\((S, d)\\) be a metric space. A subset \\(E \\subset S\\) is bounded if there exists \\(r &gt; 0\\) such that \\[\nd(x, y) &lt; r, \\quad \\forall x, y \\in E.\n\\]\n\n\nDefinition 17 (Total Boundedness) Let \\((S, d)\\) be a metric space. A subset \\(E \\subset S\\) is totally bounded if, for any \\(\\epsilon &gt; 0\\), there exist finitely many points \\(x_1, \\dots, x_n \\in E\\) such that \\[\nE \\subset \\bigcup_{i=1}^n B_\\epsilon(x_i),\n\\] where \\(B_\\epsilon(x_i) = \\{x \\in S: d(x_i, x) &lt; \\epsilon\\}\\).\n\n\nTheorem 5 Every totally bounded set is bounded. The converse is not necessarily true.\n\n\nDefinition 18 (Sequential Compactness) Let \\(S\\) be a topological space. A subset \\(E \\subset S\\) is sequentially compact if every sequence in \\(E\\) has a convergent subsequence in \\(E\\).\n\n\nTheorem 6 (Heine-Borel Theorem) For a set \\(E\\) in the Euclidean space \\(\\mathbb{R}^k\\), the following are equivalent.\n\n\\(E\\) is compact.\n\\(E\\) is closed and bounded.\n\n\n\nTheorem 7 (Generalized Heine-Borel Theorem) For a set \\(E\\) in a metric space \\(S\\), the following are equivalent.\n\n\\(E\\) is compact.\n\\(E\\) is sequentially compact.\n\\(E\\) is complete and totally bounded.\n\n\n\nDefinition 19 (Polish Space) A Polish space is a topological space that is separable and metrizable in such a way that it becomes complete.\n\n\nRemark. More explicitly, a topological space \\((S, \\mathcal{T})\\) is called Polish if \\((S,\\mathcal{T})\\) is separable and there exists a metric \\(d\\) on \\(S\\) such that \\(\\mathcal{T}\\) is the topology induced by \\(d\\) and \\((S, d)\\) is complete.\n\n\nReferences\n\nRudin, W. (1976). Principles of Mathematical Analysis (3rd ed.). McGraw-Hill.\n…",
+    "crumbs": [
+      "Notes",
+      "Mathematics",
+      "Basic Topology of Metric Spaces"
+    ]
+  },
+  {
+    "objectID": "notes/index.html",
+    "href": "notes/index.html",
+    "title": "Notes",
+    "section": "",
+    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nTitle\n\n\n\nCategories\n\n\n\n\n\n\n\n\nNov 29, 2026\n\n\nInformation Inequality\n\n\nStatistical Theory, Information, CRLB\n\n\n\n\n\n\nNov 26, 2026\n\n\nInfluence Functions\n\n\nSemiparametric Theory\n\n\n\n\n\n\nNov 23, 2026\n\n\nBasic Topology of Metric Spaces\n\n\nMathematics\n\n\n\n\n\n\nNov 23, 2026\n\n\nConditional Expectation\n\n\nProbability Theory\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Notes"
+    ]
+  },
+  {
+    "objectID": "notes/03-StatTheory/information.html",
+    "href": "notes/03-StatTheory/information.html",
+    "title": "Information Inequality",
     "section": "",
     "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)",
     "crumbs": [
       "Notes",
-      "Semiparametric Theory",
-      "Introduction"
+      "Statistical Theory",
+      "Information Inequality"
     ]
   },
   {
-    "objectID": "notes/04-Semiparametric/00-intro.html#definitions-and-theorems",
-    "href": "notes/04-Semiparametric/00-intro.html#definitions-and-theorems",
-    "title": "Introduction",
-    "section": "Definitions and Theorems",
-    "text": "Definitions and Theorems",
+    "objectID": "notes/03-StatTheory/information.html#information-inequality",
+    "href": "notes/03-StatTheory/information.html#information-inequality",
+    "title": "Information Inequality",
+    "section": "Information Inequality",
+    "text": "Information Inequality\nWe have discussed several properties of “good” estimators, such as unbiasedness and minimum variance. We have also seen that the Rao-Blackwell and Lehmann-Scheffé theorems help us to find the UMVUE.\nOur next questions are:\n\n“How much can we reduce the variance of an unbiased estimator? Can it be made arbitrarily small?”\n“If not, is there a lower bound on the variance, and can we actually achieve it?”\n\nTo answer the questions, we introduce score functions, Fisher information, and the information inequality. We will show that, under regularity conditions, the variance of any unbiased estimator is bounded below by the Cramér-Rao lower bound (CRLB). An unbiased estimator attaining this bound is called efficient.\nLet \\(\\Theta\\) be a parameter space, and \\((\\mathcal{X}, \\mathcal{A}, P_\\theta)\\) be a probability space for a true parameter \\(\\theta \\in \\Theta\\). Let \\(X\\) be a random vector taking values in \\(\\mathcal{X}\\) with distribution \\(P_\\theta\\). Let \\(X_1, \\dots, X_n\\) be i.i.d. copies of \\(X\\), and denote \\(\\mathbb{X} = (X_1, \\dots, X_n)\\). Then, \\(\\mathbb{X} \\sim P_\\theta^n\\) where \\(P_\\theta^n\\) is a product measure \\(P_\\theta \\otimes \\dots \\otimes P_\\theta\\). Denote the product probability space on which \\(\\mathbb{X}\\) takes values as \\((\\mathcal{X}^n, \\mathcal{A}^n, P_\\theta^n)\\). Suppose there exists a dominating measure \\(\\mu\\) (Lebesgue measure for continuous and counting measure for discrete random variables) such that \\(P_\\theta \\ll \\mu\\). Then, there exists a Radon-Nikodym derivative\n\\[\nf(x; \\theta) \\coloneqq \\frac{d P_\\theta}{d \\mu}(x).\n\\]\nDenote \\(\\mu^n\\) for the product measure \\(\\mu \\otimes \\dots \\otimes \\mu\\). Then, \\(P_\\theta^n \\ll \\mu^n\\), and there exists a Radon-Nikodym derivative\n\\[\np_\\theta^{(n)}(x) \\coloneqq \\frac{d P_\\theta^n}{d \\mu^n}(x).\n\\]\nTo begin with, we review maximum likelihood estimation for \\(n\\) i.i.d. observations.\n\nDefinition 1 (Likelihood Functions) Let \\(X\\) be a random vector taking values in \\(\\mathcal{X} \\subset \\mathbb{R}^d\\) with a density \\(f(\\cdot; \\theta), \\theta \\in \\Theta\\). Suppose \\(x_1, \\dots, x_n\\) be the \\(n\\) i.i.d. observations. The likelihood function for the observations, \\(L_n(\\theta)\\), is defined as\n\\[\nL_n(\\theta) \\coloneqq \\prod_{i=1}^n f(x_i; \\theta), \\quad \\theta \\in \\Theta.\n\\]\nBy taking logarithm, the log-likelihood function \\(l_n(\\theta)\\) is defined as\n\\[\nl_n(\\theta) \\coloneqq \\log L_n(\\theta) = \\sum_{i=1}^n \\log f(x_i; \\theta), \\quad \\theta \\in \\Theta.\n\\]\n\n\nDefinition 2 (Maximum Likelihood Estimator (MLE)) Let \\(L_n(\\theta), \\theta \\in \\Theta\\) is the likelihood function of \\(n\\) observations. The maximum likelihood estimator (MLE) \\(\\hat \\theta\\) for \\(\\theta\\) is defined as\n\\[\n\\hat \\theta \\coloneqq \\argmax_{\\theta \\in \\Theta} L_n(\\theta) = \\argmax_{\\theta \\in \\Theta} l_n(\\theta).\n\\]\n\n\nDefinition 3 (Regularity Conditions) Let \\(X\\) be a random vector taking values in \\(\\mathcal{X} \\subset \\mathbb{R}^d\\) with a density \\(f(\\cdot; \\theta), \\theta \\in \\Theta\\). We say that the model \\(\\{f(\\cdot; \\theta): \\theta \\in \\Theta\\}\\) is regular if it satisfies the following conditions.\n\nR0. (Identifiability) The map \\(\\theta \\mapsto f(\\cdot; \\theta)\\) is one-to-one (i.e., \\(\\theta_1 \\neq \\theta_2 \\implies f(\\cdot; \\theta_1) \\neq f(\\cdot; \\theta_2)\\)).\nR1. (Common Support) The support \\(\\mathcal{X}_\\theta \\coloneqq \\{x \\in \\mathcal{X}: f(x; \\theta) &gt; 0\\}\\) does not depend on \\(\\theta\\).\nR2. (Open Parameter Space) The parameter space \\(\\Theta \\subset \\mathbb{R}^k\\) is a \\(k\\)-dimensional open set.\nR3. (Differentiability) For each \\(x \\in \\mathcal{X}_\\theta\\), \\(f(x; \\theta)\\) is twice continuously differentiable in \\(\\theta\\) for all \\(\\theta \\in \\Theta\\), so that the first- and second-order derivatives of the log-likelihood,\n\\[\n\\frac{\\partial}{\\partial \\theta} \\log f(x; \\theta), \\text{ and }\n    \\frac{\\partial^2}{\\partial \\theta^2} \\log f(x; \\theta),\n\\]\nare well-defined on \\(\\mathcal{X}_\\theta\\).\nR4. (Interchangeability) The order of differentiation (w.r.t. \\(\\theta\\)) and integration (w.r.t. \\(x\\)) can be interchanged, i.e., for all \\(j, l = 1, \\dots, k\\),\n\\[\n\\begin{aligned}\n\\frac{\\partial}{\\partial \\theta^j} \\int_{\\mathcal{X}} f(x;\\theta)\\, d\\mu(x)\n    &= \\int_{\\mathcal{X}} \\frac{\\partial}{\\partial \\theta^j} f(x;\\theta)\\, d\\mu(x), \\\\\n\\frac{\\partial^2}{\\partial \\theta^j \\partial \\theta^l} \\int_{\\mathcal{X}} f(x;\\theta)\\, d\\mu(x)\n    &= \\int_{\\mathcal{X}} \\frac{\\partial^2}{\\partial \\theta^j \\partial \\theta^l} f(x;\\theta)\\, d\\mu(x)\n\\end{aligned}\n\\]\nR5. (Positive Definite & Finite Information) The Fisher information matrix,\n\\[\nI(\\theta) \\coloneqq \\Var_\\theta\\left[\\frac{\\partial}{\\partial \\theta} \\log f(X;\\theta)\\right],\n\\]\nis well-defined, finite, and positive definite for all \\(\\theta \\in \\Theta\\).\n\n\n\nDefinition 4 (Score Function) Under the regularity conditions R0 - R3, the score function \\(S(\\theta; X)\\) of \\(X\\) is defined as\n\\[\nS(\\theta; X) = \\nabla_\\theta \\log f(X; \\theta).\n\\]\nWe write \\(S(\\theta)\\) for \\(S(\\theta; X)\\) when there is no ambiguity.\n\n\nTheorem 1 (Zero Mean Property) Under the regularity conditions R0 - R4, it holds\n\\[\n\\E_\\theta[S(\\theta)] = 0.\n\\]\n\n\nProof. For \\(S(\\theta) = \\nabla_\\theta \\log f(X; \\theta) \\in \\mathbb{R}^k\\), it suffices to show that\n\\[\n\\E_\\theta \\left[ \\frac{\\partial}{\\partial \\theta_j} \\log f(X; \\theta) \\right] = 0, \\quad \\forall j = 1, \\dots, k.\n\\]\nBy the regularity conditions, it holds\n\\[\n\\begin{aligned}\n\\int_{\\mathcal{X}} \\left\\{ \\frac{\\partial}{\\partial \\theta_j} \\log f(x; \\theta) \\right\\} f(x; \\theta) \\, d\\mu(x)\n    &= \\int_{\\mathcal{X}} \\frac{\\partial}{\\partial \\theta_j} f(x; \\theta) \\, d\\mu(x) \\\\\n    &= \\frac{\\partial}{\\partial \\theta_j} \\int_{\\mathcal{X}} f(x; \\theta) \\, d\\mu(x) \\\\\n    &= 0.\n\\end{aligned}\n\\]\n\n\nDefinition 5 (Fisher Information) Under the regularity conditions R0 - R5, the Fisher information \\(I(\\theta)\\) of \\(X\\) is defined as the variance of the score function, that is,\n\\[\nI(\\theta) = \\Var_\\theta(S(\\theta))\n    = \\E_\\theta \\left[ S(\\theta) S(\\theta)^\\top \\right].\n\\]\n\n\nTheorem 2 (Fisher’s Identity) Under the regularity conditions R0 - R5, it holds\n\\[\nI(\\theta) = -\\E \\left[ \\nabla_\\theta^2 \\log f(X; \\theta) \\right]\n\\]\n\n\nProof. For \\(I(\\theta) \\in \\mathbb{R}^{k \\times k}\\), it suffices to show that\n\\[\n\\E_\\theta \\left[ \\frac{\\partial}{\\partial \\theta_j} \\log f(X; \\theta) \\cdot \\frac{\\partial}{\\partial \\theta_l} \\log f(X; \\theta) \\right]\n    = - \\E \\left[ \\frac{\\partial^2}{\\partial \\theta_j \\partial \\theta_l} \\log f(X; \\theta) \\right],\n    \\quad \\forall j, l = 1, \\dots, k.\n\\]\nBy differentiating the zero mean property of the score function \\(S(\\theta)\\), we have\n\\[\n\\begin{aligned}\n0 &= \\frac{\\partial}{\\partial \\theta_l} \\E_\\theta \\left[ \\frac{\\partial}{\\partial \\theta_j} \\log f(X; \\theta) \\right] \\\\\n    &= \\frac{\\partial}{\\partial \\theta_l} \\int_{\\mathcal{X}} \\left\\{ \\frac{\\partial}{\\partial \\theta_j} \\log f(x; \\theta) \\right\\} f(x; \\theta) \\, d\\mu(x) \\\\\n    &= \\int_{\\mathcal{X}} \\frac{\\partial}{\\partial \\theta_l} \\left[ \\left\\{ \\frac{\\partial}{\\partial \\theta_j} \\log f(x; \\theta) \\right\\} f(x; \\theta) \\right] \\, d\\mu(x) \\\\\n    &= \\int_{\\mathcal{X}}\n        \\left\\{ \\frac{\\partial^2}{\\partial \\theta_j \\partial \\theta_l} \\log f(x; \\theta) \\cdot f(x; \\theta) + \\frac{\\partial}{\\partial \\theta_j} \\log f(x; \\theta) \\frac{\\partial}{\\partial \\theta_l} f(x; \\theta) \\right\\} \\, d\\mu(x).\n\\end{aligned}\n\\]\nNote that \\(\\frac{\\partial}{\\partial \\theta_l} \\log f(x; \\theta) = \\frac{1}{f(x; \\theta)} \\cdot \\frac{\\partial}{\\partial \\theta_l} f(x; \\theta)\\). Hence, it follows that\n\\[\n\\begin{aligned}\n\\int_{\\mathcal{X}}\n        \\left\\{ \\frac{\\partial^2}{\\partial \\theta_j \\partial \\theta_l} \\log f(x; \\theta) + \\frac{\\partial}{\\partial \\theta_j} \\log f(x; \\theta) \\frac{\\partial}{\\partial \\theta_l} \\log f(x; \\theta) \\right\\} f(x; \\theta) \\, d\\mu(x)\n    &= 0 \\\\\n\\E_\\theta \\left[ \\frac{\\partial^2}{\\partial \\theta_j \\partial \\theta_l} \\log f(x; \\theta) \\right]\n    + \\E_\\theta \\left[ \\frac{\\partial}{\\partial \\theta_j} \\log f(x; \\theta) \\cdot \\frac{\\partial}{\\partial \\theta_l} \\log f(x; \\theta) \\right] = 0.\n\\end{aligned}\n\\]\nTherefore\n\\[\n\\E_\\theta \\left[ \\frac{\\partial}{\\partial \\theta_j} \\log f(x; \\theta) \\cdot \\frac{\\partial}{\\partial \\theta_l} \\log f(x; \\theta) \\right]\n    = -  \\E_\\theta \\left[ \\frac{\\partial^2}{\\partial \\theta_j \\partial \\theta_l} \\log f(x; \\theta) \\right],\n\\]\nand it completes the proof.\n\n\nRemark. \n\nScore function \\(S(\\theta)\\) and information \\(I(\\theta)\\) for i.i.d. \\(X_1, \\dots, X_n\\).\nLet \\(l_n(\\theta) \\coloneqq \\sum_{i=1}^n \\log f(X_i; \\theta)\\), and define \\(S_n(\\theta; \\mathbb{X})\\) as\n\\[\nS_n(\\theta; \\mathbb{X}) \\coloneqq \\sum_{i=1}^n \\nabla_\\theta \\log f(X_i; \\theta),\n\\]\nand define \\(I_n(\\theta)\\) as\n\\[\nI_n(\\theta) \\coloneqq \\Var_\\theta (S_n(\\theta; \\mathbb{X})).\n\\]\nThen, \\(\\E [S_n(\\theta; \\mathbb{X})] = 0\\) and \\(I_n(\\theta) = n I(\\theta)\\). We write \\(S_n(\\theta)\\) for \\(S_n(\\theta; \\mathbb{X})\\) when there is no ambiguity.\nAsymptotic Properties of \\(S(\\theta)\\).\nFor a fixed \\(\\theta \\in \\Theta\\), a score function \\(S(\\theta) = \\nabla_\\theta \\log f(X; \\theta)\\) can be considered as a random vector. When \\(X_1, \\dots, X_n\\) are i.i.d.,\n\\[\nY_i \\coloneqq \\nabla_\\theta \\log f(X_i; \\theta), \\qquad i = 1, \\dots, n,\n\\]\nare also i.i.d. By differentiating the log-likelihood function \\(l_n(\\theta)\\) defined above, we have\n\\[\n\\nabla_\\theta \\, l_n(\\theta) = \\sum_{i=1}^n \\nabla_\\theta \\log f(x_i; \\theta) = \\sum_{i=1}^n Y_i.\n\\]\nSince \\(\\E |Y_i|^2 &lt; \\infty\\) by the regularity condition (R5), we can apply the strong law of large numbers (SLLN) or the central limit theorem (CLT). That is, for \\(\\overline Y_n \\coloneqq n^{-1} \\sum_{i=1}^n Y_i\\),\n\\[\n\\overline Y_n \\xrightarrow{a.s.} \\E_\\theta Y_1 = 0, \\qquad\n\\sqrt{n} \\, \\overline Y_n \\xrightarrow{d} Z, Z \\sim N(0, I(\\theta)).\n\\]\nThis result is the basis of the MLE-based statistical testing, score test (a.k.a. Rao test). We will discuss the asymptotic properties related to MLE more precisely later in the note.\n\n\n\nTheorem 3 (Information Inequality in \\(\\mathbb{R}\\)) Assume the regularity conditions R0 - R5. Let \\(\\theta \\in \\Theta \\subset \\mathbb{R}\\) and \\(g: \\Theta \\to \\mathbb{R}\\). Let \\(\\hat g = \\hat g(\\mathbb{X})\\) be an estimator of \\(g = g(\\theta)\\). Then, for the variance of the estimator \\(\\hat g\\) holds\n\\[\n\\Var_\\theta (\\hat g(\\mathbb{X})) \\geq \\frac{\\{m'_{\\hat g}(\\theta)\\}^2}{I_n(\\theta)},\n\\]\nwhere \\(m_{\\hat g}(\\theta) = \\E_\\theta[\\hat g(\\mathbb{X})]\\) and \\(I_n(\\theta) = n I(\\theta)\\). The lower bound is commonly called as the Cramér-Rao lower bound (CRLB). When \\(g(\\theta) = \\theta\\) and \\(\\hat g\\) is unbiased, it reduces to\n\\[\n\\Var_\\theta (\\hat g(\\mathbb{X})) \\geq \\frac{1}{I_n(\\theta)}.\n\\]\n\n\nProof. The expectation of \\(\\hat g\\) can be written as\n\\[\n\\begin{aligned}\n    m_{\\hat g}(\\theta)\n        = \\E_\\theta[\\hat g(\\mathbb{X})]\n        = \\int_{\\mathcal{X}^n} \\hat g(x) \\, d P_\\theta^n(x)\n        = \\int_{\\mathcal{X}^n} \\hat g(x) p_\\theta^{(n)}(x) \\, d \\mu(x),\n\\end{aligned}\n\\]\nwhere \\(p_\\theta^{(n)} = dP_\\theta^n / d\\mu\\) is a density of \\(\\mathbb{X}\\). By differentiating with respect to \\(\\theta\\), it follows\n\\[\n\\begin{aligned}\n    m_{\\hat g}'(\\theta)\n        &= \\int_{\\mathcal{X}^n} \\hat g(x) \\frac{\\partial}{\\partial \\theta} p_\\theta^{(n)}(x) \\, d \\mu(x) \\\\\n        &= \\int_{\\mathcal{X}^n} \\hat g(x) S_n(\\theta; x) p_\\theta^{(n)}(x) \\, d \\mu(x) \\\\\n        &= \\E_\\theta [\\hat g(\\mathbb{X}) S_n(\\theta; \\mathbb{X})].\n\\end{aligned}\n\\]\nIt holds that\n\\[\n\\mathrm{Cov}_\\theta (\\hat g (\\mathbb{X}), S_n(\\theta; \\mathbb{X}))\n    = \\E_\\theta [\\{\\hat g(\\mathbb{X}) - m_{\\hat g}(\\theta)\\} \\cdot S_n(\\theta; \\mathbb{X})] = m_{\\hat g}'(\\theta),\n\\]\nby the zero mean property. Also, the Cauchy-Schwarz inequality implies that\n\\[\n\\{m_{\\hat g}'(\\theta)\\}^2 = \\mathrm{Cov}_\\theta (\\hat g (\\mathbb{X}), S_n(\\theta; \\mathbb{X}))^2 \\leq \\Var_\\theta(\\hat g (\\mathbb{X})) \\Var_\\theta(S_n(\\theta; \\mathbb{X})).\n\\]\nTherefore\n\\[\n\\Var_\\theta(\\hat g(\\mathbb{X})) \\geq \\frac{\\{m_{\\hat g}'(\\theta)\\}^2}{I_n(\\theta)}.\n\\]\nWhen \\(g(\\theta) = \\theta\\) and \\(\\hat g\\) is unbiased, \\(m_{\\hat g}'(\\theta) = 1\\) and it completes the proof.\n\n\nRemark. To handle the multivariate cases, we organize some notations. For random vectors \\(U\\) and \\(V\\) taking values in \\(\\mathbb{R}^{m \\times 1}\\) and \\(\\mathbb{R}^{k \\times 1}\\), respectively, we denote the covariance matrix as\n\\[\n\\Var(U) \\coloneqq \\E[(U - \\E U)(U - \\E U)^\\top], \\quad\n\\Var(V) \\coloneqq \\E[(V - \\E V)(V - \\E V)^\\top].\n\\]\nWe denote the cross-covariance matrix as\n\\[\n\\mathrm{Cov}(U, V) \\coloneqq \\E[(U - \\E U)(V - \\E V)^\\top].\n\\]\n\n\nLemma 1 Let \\(U\\) and \\(V\\) be random vectors taking values in \\(\\mathbb{R}^{m \\times 1}\\) and \\(\\mathbb{R}^{k \\times 1}\\), respectively. Suppose \\(\\Var(U), \\Var(V)\\) are finite, and \\(\\Var(V)\\) is positive definite. Then, it holds\n\\[\n\\Var(U) \\succeq \\mathrm{Cov}(U, V) \\Var(V)^{-1} \\mathrm{Cov}(V, U).\n\\]\n\n\nProof. For any \\(A \\in \\mathbb{R}^{m \\times k}\\), it holds\n\\[\n\\Var(U - AV) \\succeq 0.\n\\]\nThen, it follows that\n\\[\n    \\Var(U - AV) = \\Var(U) - A \\mathrm{Cov}(V, U) - \\mathrm{Cov}(U, V) A^\\top + A \\Var (V) A^\\top \\succeq 0.\n\\]\nBy letting \\(A = \\mathrm{Cov}(U, V) \\Var(V)^{-1}\\), it completes the proof.\n\n\nTheorem 4 (Information Inequality in \\(\\mathbb{R}^k\\)) Assume the regularity conditions R0 - R5. Let \\(\\theta \\in \\Theta \\subset \\mathbb{R}^k\\) and \\(g: \\Theta \\to \\mathbb{R}^m\\). Let \\(\\hat g = \\hat g(\\mathbb{X})\\) be an estimator of \\(g = g(\\theta)\\). Then, for the variance of the estimator \\(\\hat g\\) holds\n\\[\n\\Var_\\theta(\\hat g (\\mathbb{X})) \\succeq\n    D_\\theta m_{\\hat g}(\\theta) I_n(\\theta)^{-1} D_\\theta m_{\\hat g}(\\theta)^\\top.\n\\]\nThe lower bound is commonly called as the Cramér-Rao lower bound (CRLB). When \\(g(\\theta) = \\theta\\) and \\(\\hat g\\) is unbiased, it reduces to\n\\[\n\\Var_\\theta (\\hat g(\\mathbb{X})) \\succeq I_n(\\theta)^{-1}.\n\\]\n\n\nProof. The expectation of \\(\\hat g\\) can be written as\n\\[\n\\begin{aligned}\n    m_{\\hat g}(\\theta)\n        = \\E_\\theta[\\hat g(\\mathbb{X})]\n        = \\int_{\\mathcal{X}^n} \\hat g(x) \\, d P_\\theta^n(x)\n        = \\int_{\\mathcal{X}^n} \\hat g(x) p_\\theta^{(n)}(x) \\, d \\mu(x),\n\\end{aligned}\n\\]\nwhere \\(p_\\theta^{(n)} = dP_\\theta^n / d\\mu\\) is a density of \\(\\mathbb{X}\\). By differentiating with respect to \\(\\theta\\), it follows\n\\[\n\\begin{aligned}\n    D_\\theta m_{\\hat g}(\\theta)\n        &= \\int_{\\mathcal{X}^n} \\hat g(x) D_\\theta p_\\theta^{(n)}(x) \\, d \\mu(x) \\\\\n        &= \\int_{\\mathcal{X}^n} \\hat g(x) S_n(\\theta; x)^\\top p_\\theta^{(n)}(x) \\, d \\mu(x) \\\\\n        &= \\E_\\theta [\\hat g(\\mathbb{X}) S_n(\\theta; \\mathbb{X})^\\top].\n\\end{aligned}\n\\]\nNote that \\(\\hat g(x) \\in \\mathbb{R}^{m \\times 1}\\) and \\(S_n(\\theta; x)^\\top \\in \\mathbb{R}^{1 \\times k}\\) for \\(x \\in \\mathcal{X}^n\\), and thus \\(D_\\theta m_{\\hat g}(\\theta)\\) is a \\(m \\times k\\) matrix. Then, it holds that\n\\[\n\\mathrm{Cov}_\\theta (\\hat g (\\mathbb{X}), S_n(\\theta; \\mathbb{X}))\n    = \\E_\\theta [\\{\\hat g(\\mathbb{X}) - m_{\\hat g}(\\theta)\\} S_n(\\theta; \\mathbb{X})^\\top] = D_\\theta m_{\\hat g}(\\theta),\n\\]\nby the zero mean property. By letting \\(U = \\hat g(\\mathbb{X})\\) and \\(V = S_n(\\theta; \\mathbb{X})\\), the lemma implies that\n\\[\n\\Var_\\theta(\\hat g (\\mathbb{X})) \\succeq\n    D_\\theta m_{\\hat g}(\\theta) I_n(\\theta)^{-1} D_\\theta m_{\\hat g}(\\theta)^\\top.\n\\]\nWhen \\(g(\\theta) = \\theta\\) and \\(\\hat g\\) is unbiased, \\(D_\\theta m_{\\hat g}(\\theta) = I^{k \\times k}\\) and it completes the proof.",
     "crumbs": [
       "Notes",
-      "Semiparametric Theory",
-      "Introduction"
+      "Statistical Theory",
+      "Information Inequality"
     ]
   },
   {
-    "objectID": "notes/04-Semiparametric/00-intro.html#references",
-    "href": "notes/04-Semiparametric/00-intro.html#references",
-    "title": "Introduction",
+    "objectID": "notes/03-StatTheory/information.html#references",
+    "href": "notes/03-StatTheory/information.html#references",
+    "title": "Information Inequality",
     "section": "References",
-    "text": "References\n\nTsiatis, (2006)",
+    "text": "References\n\nCasella, G., & Berger, R. L. (2002). Statistical inference (2nd ed.). Duxbury.\n김우철. 2021. 『수리통계학』. 서울: 민영사.",
     "crumbs": [
       "Notes",
-      "Semiparametric Theory",
-      "Introduction"
+      "Statistical Theory",
+      "Information Inequality"
     ]
   },
   {
-    "objectID": "notes/01-Math/index.html",
-    "href": "notes/01-Math/index.html",
-    "title": "Mathematics",
+    "objectID": "notes/02-ProbTheory/index.html",
+    "href": "notes/02-ProbTheory/index.html",
+    "title": "Probability Theory",
     "section": "",
-    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\nReferences\n\nRudin, W. (1976). Principles of Mathematical Analysis (3rd ed.). McGraw-Hill.\n…",
+    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\nReferences\n\nDurrett, R. (2019). Probability: Theory and Examples (5th ed.). Cambridge University Press.",
     "crumbs": [
       "Notes",
-      "Mathematics"
+      "Probability Theory"
     ]
   },
   {
-    "objectID": "notes/03-StatTheory/index.html",
-    "href": "notes/03-StatTheory/index.html",
-    "title": "Statistical Theory",
+    "objectID": "blog/JournalReviews/review-bray-2023-GeroScience.html",
+    "href": "blog/JournalReviews/review-bray-2023-GeroScience.html",
+    "title": "DAP - Physical Activity and Cognitive Dysfunction",
     "section": "",
-    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\nReferences\n\nBillingsley, P. (1999). Convergence of Probability Measures (2nd ed.). Wiley.\nDurrett, R. (2019). Probability: Theory and Examples (5th ed.). Cambridge University Press.",
-    "crumbs": [
-      "Notes",
-      "Statistical Theory"
-    ]
-  },
-  {
-    "objectID": "notes/02-ProbTheory/conditional.html",
-    "href": "notes/02-ProbTheory/conditional.html",
-    "title": "Conditional Expectation",
-    "section": "",
-    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\n\n\nDefinition 1 (Conditional Expectation) Let \\((\\Omega, \\mathcal{F}_0, P)\\) be a given probability space. Let \\(X\\) be a \\(\\mathcal{F}_0\\)-measurable random variable with \\(\\E |X| &lt; \\infty\\). For a given \\(\\sigma\\)-field \\(\\mathcal{F} \\subset \\mathcal{F}_0\\), the conditional expectation of \\(X\\) given \\(\\mathcal{F}\\), \\(\\E[X \\mid \\mathcal{F}]\\), is a random variable \\(Y\\) such that\n\n\\(Y\\) is \\(\\mathcal{F}\\)-measurable, and\nfor all \\(A \\in \\mathcal{F}\\), \\(\\displaystyle \\int_A X dP = \\int_A Y dP\\).\n\nAny \\(Y\\) satisfying i. and ii. is said to be a version of \\(\\E[X \\mid \\mathcal{F}]\\).\n\n\nRemark. For simplicity, if \\(Y\\) is \\(\\mathcal{F}\\)-measurable, we commonly denote it as \\(Y \\in \\mathcal{F}\\).\n\n.\n.\n.\n\n\nReferences\n\nDurrett, R. (2019). Probability: Theory and Examples (5th ed.). Cambridge University Press.",
-    "crumbs": [
-      "Notes",
-      "Probability Theory",
-      "Conditional Expectation"
-    ]
-  },
-  {
-    "objectID": "publications.html",
-    "href": "publications.html",
-    "title": "Publications",
-    "section": "",
-    "text": "In preparation."
-  },
-  {
-    "objectID": "publications.html#journal-articles",
-    "href": "publications.html#journal-articles",
-    "title": "Publications",
-    "section": "",
-    "text": "In preparation."
-  },
-  {
-    "objectID": "publications.html#conference-presentations",
-    "href": "publications.html#conference-presentations",
-    "title": "Publications",
-    "section": "Conference Presentations",
-    "text": "Conference Presentations\n\nMASH diet and CCl4 interact to reshape ER protein processing in hepatocytes of an HCC mouse model\nS. Y. Oh, H. Kim, D. Park, K.-J. Oh, J. K. Seong\n35th International KOGO Annual Conference, Sep 2026 · Poster"
-  },
-  {
-    "objectID": "blog/JournalReviews/review-sabia-2017-BMJ.html",
-    "href": "blog/JournalReviews/review-sabia-2017-BMJ.html",
-    "title": "Physical Activity and Dementia Risk",
-    "section": "",
-    "text": "Paper\n\n\n\n\nTitle: Physical activity, cognitive decline, and risk of dementia: 28 year follow-up of Whitehall II cohort study\nAuthors: Sabia S, Dugravot A, Dartigues J, Abell J, Elbaz A, KivimÃ¤ki M et al. \nVenue: BMJ 2017\n\n\n\n\nResearch Question\n\n\nResearch Question\n\n\n\n\n\nMethod\n\n\n\n\n\nKey Findings\n\n\n\n\n\nStrength and Limitations\n\n\nSummary\n\n\nReferences",
+    "text": "Paper\n\n\n\n\nTitle: Associations between physical activity and cognitive dysfunction in older companion dogs: results from the Dog Aging Project\nAuthors: Bray, E.E., Raichlen, D.A., Forsyth, K.K. et al. \nVenue: GeroScience 2023\n\n\n\n\nWhy This Paper Matters\n\n\n\n\n\nResearch Question\n\n\n\n\n\nMethod\n\n\n\n\n\n\nKey Findings\n\n\n\n\n\nStrength and Limitations\n\n\nTakeaways\n\n\nReferences",
     "crumbs": [
       "Blog",
       "Journal Reviews",
-      "Physical Activity and Dementia Risk"
+      "DAP - Physical Activity and Cognitive Dysfunction"
     ]
   },
   {
-    "objectID": "blog/JournalReviews/review-hernan-2016-AmJEpidemiol.html",
-    "href": "blog/JournalReviews/review-hernan-2016-AmJEpidemiol.html",
-    "title": "Tatget Trial Emulation (TTE)",
+    "objectID": "blog/index.html",
+    "href": "blog/index.html",
+    "title": "Blog",
     "section": "",
-    "text": "Paper\n\n\n\n\nTitle: Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available\nAuthors: Hernán MA, Robins JM.\nVenue: American Journal of Epdemiology\n\n\n\nThis review independently summarizes and comments on the cited article.\n\nWhy This Paper Matters\n\n\n\n\n\nResearch Question\n\n\n\n\n\nMethod\n\n\n\n\n\n\nKey Findings\n\n\n\n\n\nStrength and Limitations\n\n\nTakeaways\n\n\nReferences\n\nHernán MA, Robins JM. Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available. Am J Epidemiol. 2016;183(8):758-764. doi:10.1093/aje/kwv254\nHernán MA, Sauer BC, Hernández-Díaz S, Platt R, Shrier I. Specifying a target trial prevents immortal time bias and other self-inflicted injuries in observational analyses. J Clin Epidemiol. 2016;79:70-75. doi:10.1016/j.jclinepi.2016.04.014\nCashin AG, Hansford HJ, Hernán MA, et al. Transparent Reporting of Observational Studies Emulating a Target Trial-The TARGET Statement. JAMA. 2025;334(12):1084-1093. doi:10.1001/jama.2025.13350",
+    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nDAP - Physical Activity and Cognitive Dysfunction\n\n\n\nJournal Review\n\nDog Aging Project\n\nDAP\n\nPhysical Activity\n\nCognitive Dysfunction\n\n\n\n\n\n\nNov 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nTatget Trial Emulation (TTE)\n\n\n\nJournal Review\n\nTTE\n\n\n\n\n\n\nNov 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPhysical Activity and Dementia Risk\n\n\n\nJournal Review\n\nPhysical Activity\n\nDementia\n\n\n\n…\n\n\n\nNov 23, 2026\n\n\n\n\n\n\nNo matching items",
     "crumbs": [
-      "Blog",
-      "Journal Reviews",
-      "Tatget Trial Emulation (TTE)"
+      "Blog"
+    ]
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "No matching items"
+  },
+  {
+    "objectID": "labs/BioStat/Survival/index.html",
+    "href": "labs/BioStat/Survival/index.html",
+    "title": "Survival",
+    "section": "",
+    "text": "Survival analysis: censoring, Kaplan-Meier, and Cox models.",
+    "crumbs": [
+      "Labs",
+      "Biostatistics",
+      "Survival"
+    ]
+  },
+  {
+    "objectID": "labs/BioStat/DML/index.html",
+    "href": "labs/BioStat/DML/index.html",
+    "title": "DML",
+    "section": "",
+    "text": "Double/debiased machine learning for causal inference.",
+    "crumbs": [
+      "Labs",
+      "Biostatistics",
+      "DML"
+    ]
+  },
+  {
+    "objectID": "labs/index.html",
+    "href": "labs/index.html",
+    "title": "Labs",
+    "section": "",
+    "text": "Date\nTitle\nCategories\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Labs"
+    ]
+  },
+  {
+    "objectID": "labs/BioStat/TMLE/index.html",
+    "href": "labs/BioStat/TMLE/index.html",
+    "title": "TMLE",
+    "section": "",
+    "text": "Targeted maximum likelihood estimation for causal effects.",
+    "crumbs": [
+      "Labs",
+      "Biostatistics",
+      "TMLE"
+    ]
+  },
+  {
+    "objectID": "labs/BI/SingleCell/index.html",
+    "href": "labs/BI/SingleCell/index.html",
+    "title": "Single-Cell",
+    "section": "",
+    "text": "Single-cell RNA-seq analysis workflows.",
+    "crumbs": [
+      "Labs",
+      "Bioinformatics",
+      "Single-Cell"
     ]
   },
   {
@@ -168,159 +209,82 @@
     "text": "Coursework\n\nTheory: Statistical Theory, Probability Theory, Real and Multivariate Analysis\nMethods: Machine Learning and Deep Learning for Data Science, Statistical Machine Learning, Statistical Computing\nApplications: Biostatistics, Genomic and Clinical Data Analysis, Clinical Genomic Medicine, Causal Inference"
   },
   {
-    "objectID": "labs/BI/SingleCell/index.html",
-    "href": "labs/BI/SingleCell/index.html",
-    "title": "Single-Cell",
+    "objectID": "blog/JournalReviews/review-hernan-2016-AmJEpidemiol.html",
+    "href": "blog/JournalReviews/review-hernan-2016-AmJEpidemiol.html",
+    "title": "Tatget Trial Emulation (TTE)",
     "section": "",
-    "text": "Single-cell RNA-seq analysis workflows.",
-    "crumbs": [
-      "Labs",
-      "Bioinformatics",
-      "Single-Cell"
-    ]
-  },
-  {
-    "objectID": "labs/BioStat/TMLE/index.html",
-    "href": "labs/BioStat/TMLE/index.html",
-    "title": "TMLE",
-    "section": "",
-    "text": "Targeted maximum likelihood estimation for causal effects.",
-    "crumbs": [
-      "Labs",
-      "Biostatistics",
-      "TMLE"
-    ]
-  },
-  {
-    "objectID": "labs/index.html",
-    "href": "labs/index.html",
-    "title": "Labs",
-    "section": "",
-    "text": "Date\nTitle\nCategories\n\n\n\n\n\nNo matching items",
-    "crumbs": [
-      "Labs"
-    ]
-  },
-  {
-    "objectID": "labs/BioStat/DML/index.html",
-    "href": "labs/BioStat/DML/index.html",
-    "title": "DML",
-    "section": "",
-    "text": "Double/debiased machine learning for causal inference.",
-    "crumbs": [
-      "Labs",
-      "Biostatistics",
-      "DML"
-    ]
-  },
-  {
-    "objectID": "labs/BioStat/Survival/index.html",
-    "href": "labs/BioStat/Survival/index.html",
-    "title": "Survival",
-    "section": "",
-    "text": "Survival analysis: censoring, Kaplan-Meier, and Cox models.",
-    "crumbs": [
-      "Labs",
-      "Biostatistics",
-      "Survival"
-    ]
-  },
-  {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
-    "section": "",
-    "text": "No matching items"
-  },
-  {
-    "objectID": "blog/index.html",
-    "href": "blog/index.html",
-    "title": "Blog",
-    "section": "",
-    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nDAP - Physical Activity and Cognitive Dysfunction\n\n\n\nJournal Review\n\nDog Aging Project\n\nDAP\n\nPhysical Activity\n\nCognitive Dysfunction\n\n\n\n\n\n\nNov 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nTatget Trial Emulation (TTE)\n\n\n\nJournal Review\n\nTTE\n\n\n\n\n\n\nNov 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPhysical Activity and Dementia Risk\n\n\n\nJournal Review\n\nPhysical Activity\n\nDementia\n\n\n\n…\n\n\n\nNov 23, 2026\n\n\n\n\n\n\nNo matching items",
-    "crumbs": [
-      "Blog"
-    ]
-  },
-  {
-    "objectID": "blog/JournalReviews/review-bray-2023-GeroScience.html",
-    "href": "blog/JournalReviews/review-bray-2023-GeroScience.html",
-    "title": "DAP - Physical Activity and Cognitive Dysfunction",
-    "section": "",
-    "text": "Paper\n\n\n\n\nTitle: Associations between physical activity and cognitive dysfunction in older companion dogs: results from the Dog Aging Project\nAuthors: Bray, E.E., Raichlen, D.A., Forsyth, K.K. et al. \nVenue: GeroScience 2023\n\n\n\n\nWhy This Paper Matters\n\n\n\n\n\nResearch Question\n\n\n\n\n\nMethod\n\n\n\n\n\n\nKey Findings\n\n\n\n\n\nStrength and Limitations\n\n\nTakeaways\n\n\nReferences",
+    "text": "Paper\n\n\n\n\nTitle: Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available\nAuthors: Hernán MA, Robins JM.\nVenue: American Journal of Epdemiology\n\n\n\nThis review independently summarizes and comments on the cited article.\n\nWhy This Paper Matters\n\n\n\n\n\nResearch Question\n\n\n\n\n\nMethod\n\n\n\n\n\n\nKey Findings\n\n\n\n\n\nStrength and Limitations\n\n\nTakeaways\n\n\nReferences\n\nHernán MA, Robins JM. Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available. Am J Epidemiol. 2016;183(8):758-764. doi:10.1093/aje/kwv254\nHernán MA, Sauer BC, Hernández-Díaz S, Platt R, Shrier I. Specifying a target trial prevents immortal time bias and other self-inflicted injuries in observational analyses. J Clin Epidemiol. 2016;79:70-75. doi:10.1016/j.jclinepi.2016.04.014\nCashin AG, Hansford HJ, Hernán MA, et al. Transparent Reporting of Observational Studies Emulating a Target Trial-The TARGET Statement. JAMA. 2025;334(12):1084-1093. doi:10.1001/jama.2025.13350",
     "crumbs": [
       "Blog",
       "Journal Reviews",
-      "DAP - Physical Activity and Cognitive Dysfunction"
+      "Tatget Trial Emulation (TTE)"
     ]
   },
   {
-    "objectID": "notes/02-ProbTheory/index.html",
-    "href": "notes/02-ProbTheory/index.html",
-    "title": "Probability Theory",
+    "objectID": "blog/JournalReviews/review-sabia-2017-BMJ.html",
+    "href": "blog/JournalReviews/review-sabia-2017-BMJ.html",
+    "title": "Physical Activity and Dementia Risk",
     "section": "",
-    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\nReferences\n\nDurrett, R. (2019). Probability: Theory and Examples (5th ed.). Cambridge University Press.",
+    "text": "Paper\n\n\n\n\nTitle: Physical activity, cognitive decline, and risk of dementia: 28 year follow-up of Whitehall II cohort study\nAuthors: Sabia S, Dugravot A, Dartigues J, Abell J, Elbaz A, KivimÃ¤ki M et al. \nVenue: BMJ 2017\n\n\n\n\nResearch Question\n\n\nResearch Question\n\n\n\n\n\nMethod\n\n\n\n\n\nKey Findings\n\n\n\n\n\nStrength and Limitations\n\n\nSummary\n\n\nReferences",
     "crumbs": [
-      "Notes",
-      "Probability Theory"
+      "Blog",
+      "Journal Reviews",
+      "Physical Activity and Dementia Risk"
     ]
   },
   {
-    "objectID": "notes/03-StatTheory/00-intro.html",
-    "href": "notes/03-StatTheory/00-intro.html",
-    "title": "Introduction",
+    "objectID": "publications.html",
+    "href": "publications.html",
+    "title": "Publications",
     "section": "",
-    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)",
-    "crumbs": [
-      "Notes",
-      "Statistical Theory",
-      "Introduction"
-    ]
+    "text": "In preparation."
   },
   {
-    "objectID": "notes/03-StatTheory/00-intro.html#definitions-and-theorems",
-    "href": "notes/03-StatTheory/00-intro.html#definitions-and-theorems",
-    "title": "Introduction",
-    "section": "Definitions and Theorems",
-    "text": "Definitions and Theorems",
-    "crumbs": [
-      "Notes",
-      "Statistical Theory",
-      "Introduction"
-    ]
-  },
-  {
-    "objectID": "notes/03-StatTheory/00-intro.html#references",
-    "href": "notes/03-StatTheory/00-intro.html#references",
-    "title": "Introduction",
-    "section": "References",
-    "text": "References\n\nBillingsley, P. (1999). Convergence of Probability Measures (2nd ed.). Wiley.",
-    "crumbs": [
-      "Notes",
-      "Statistical Theory",
-      "Introduction"
-    ]
-  },
-  {
-    "objectID": "notes/index.html",
-    "href": "notes/index.html",
-    "title": "Notes",
+    "objectID": "publications.html#journal-articles",
+    "href": "publications.html#journal-articles",
+    "title": "Publications",
     "section": "",
-    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nTitle\n\n\n\nCategories\n\n\n\n\n\n\n\n\nNov 26, 2026\n\n\nIntroduction\n\n\nSemiparametric Theory\n\n\n\n\n\n\nNov 26, 2026\n\n\nInfluence Functions\n\n\nSemiparametric Theory\n\n\n\n\n\n\nNov 23, 2026\n\n\nBasic Topology of Metric Spaces\n\n\nMathematics\n\n\n\n\n\n\nNov 23, 2026\n\n\nConditional Expectation\n\n\nProbability Theory\n\n\n\n\n\n\nNov 22, 2026\n\n\nIntroduction\n\n\nStatistical Theory\n\n\n\n\n\n\nNo matching items",
+    "text": "In preparation."
+  },
+  {
+    "objectID": "publications.html#conference-presentations",
+    "href": "publications.html#conference-presentations",
+    "title": "Publications",
+    "section": "Conference Presentations",
+    "text": "Conference Presentations\n\nMASH diet and CCl4 interact to reshape ER protein processing in hepatocytes of an HCC mouse model\nS. Y. Oh, H. Kim, D. Park, K.-J. Oh, J. K. Seong\n35th International KOGO Annual Conference, Sep 2026 · Poster"
+  },
+  {
+    "objectID": "notes/02-ProbTheory/conditional.html",
+    "href": "notes/02-ProbTheory/conditional.html",
+    "title": "Conditional Expectation",
+    "section": "",
+    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\n\n\nDefinition 1 (Conditional Expectation) Let \\((\\Omega, \\mathcal{F}_0, P)\\) be a given probability space. Let \\(X\\) be a \\(\\mathcal{F}_0\\)-measurable random variable with \\(\\E |X| &lt; \\infty\\). For a given \\(\\sigma\\)-field \\(\\mathcal{F} \\subset \\mathcal{F}_0\\), the conditional expectation of \\(X\\) given \\(\\mathcal{F}\\), \\(\\E[X \\mid \\mathcal{F}]\\), is a random variable \\(Y\\) such that\n\n\\(Y\\) is \\(\\mathcal{F}\\)-measurable, and\nfor all \\(A \\in \\mathcal{F}\\), \\(\\displaystyle \\int_A X dP = \\int_A Y dP\\).\n\nAny \\(Y\\) satisfying i. and ii. is said to be a version of \\(\\E[X \\mid \\mathcal{F}]\\).\n\n\nRemark. For simplicity, if \\(Y\\) is \\(\\mathcal{F}\\)-measurable, we commonly denote it as \\(Y \\in \\mathcal{F}\\).\n\n.\n.\n.\n\n\nReferences\n\nDurrett, R. (2019). Probability: Theory and Examples (5th ed.). Cambridge University Press.",
     "crumbs": [
-      "Notes"
+      "Notes",
+      "Probability Theory",
+      "Conditional Expectation"
     ]
   },
   {
-    "objectID": "notes/01-Math/basic-topology.html",
-    "href": "notes/01-Math/basic-topology.html",
-    "title": "Basic Topology of Metric Spaces",
+    "objectID": "notes/03-StatTheory/index.html",
+    "href": "notes/03-StatTheory/index.html",
+    "title": "Statistical Theory",
     "section": "",
-    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\n\nDraft\n…\n\nDefinition 1 (Topology and Topological Space) A topological space is a pair \\((S, \\mathcal{T})\\), where \\(S\\) is a set and \\(\\mathcal{T}\\) is a collection of subsets of \\(S\\) (called open sets) satisfying:\n\n\\(\\varnothing, S \\in \\mathcal{T}\\),\nany union of members of \\(\\mathcal{T}\\) is in \\(\\mathcal{T}\\),\nany finite intersection of members of \\(\\mathcal{T}\\) is in \\(\\mathcal{T}\\).\n\nWe call \\(\\mathcal{T}\\) a topology on \\(S\\). A set \\(F \\subset S\\) is closed if \\(S \\setminus F \\in \\mathcal{T}\\).\n\n\nDefinition 2 (Metric and Metric Spaces) A metric on a set \\(S\\) is a function \\(d: S \\times S \\to [0, \\infty)\\) that satisfies\n\n\\(d(x_1, x_2) = 0\\) if and only if \\(x_1 = x_2\\),\n\\(d(x_1, x_2) = d(x_2, x_1)\\), and\n\\(d(x_1, x_3) \\leq d(x_1, x_2) + d(x_2, x_3)\\),\n\nfor \\(x_1, x_2, x_3 \\in S\\). We call the pair \\((S, d)\\) a metric space.\n\n\nTheorem 1 A metric space \\((S,d)\\) induces a topological space \\((S, \\mathcal{T}_d)\\), where \\[\n\\mathcal{T}_d \\coloneqq \\{E \\subset S : E \\text{ is open with respect to } d\\}.\n\\]\n\n\nDefinition 3 (Openness and Closedness) Let \\((S, d)\\) be a metric space with \\(E \\subset S\\). Then \\(E\\) is said to be open if for every \\(e \\in E\\), there exists an \\(\\epsilon &gt; 0\\) such that \\(\\{x \\in S: d(x, e) &lt; \\epsilon\\} \\subset E\\). The subset \\(E\\) is closed if \\(S \\setminus E\\) is open.\n\n\nRemark. The definitions of openness or closedness in topological spaces are equivalent with ones in metric spaces.\n\n\nDefinition 4 (Closure) Let \\(S\\) be a topological space and \\(A \\subset S\\). The closure \\(\\overline{A}\\) of \\(A\\) is the intersection of all closed subsets of \\(S\\) containing \\(A\\), i.e., the smallest closed set containing \\(A\\).\n\n\nDefinition 5 (Interior) Let \\(S\\) be a topological space and \\(A \\subset S\\). The interior \\(A^\\circ\\) of \\(A\\) is the union of all open subsets of \\(S\\) contained in \\(A\\), i.e., the largest open set contained in \\(A\\).\n\n\nDefinition 6 (Boundary) Let \\(S\\) be a topological space and \\(A \\subset S\\). The boundary \\(\\partial A\\) of \\(A\\) is \\[\n\\partial A = \\overline A \\setminus A^\\circ.\n\\]\n\n\nDefinition 7 (Convergence) Let \\((S, d)\\) be a metric space. A sequence \\(\\{x_n\\}_{n \\in \\mathbb{N}} \\subset S\\) converges to a limit \\(x \\in S\\) if for any \\(\\epsilon &gt; 0\\) there exists \\(N \\in \\mathbb{N}\\) such that \\[\nd(x_n, x) &lt; \\epsilon, \\quad \\forall n \\geq N.\n\\] It is denoted as \\(x_n \\to x\\) (as \\(n \\to \\infty\\)).\n\n\nRemark. In a metric space, a limit is unique.\n\n\nDefinition 8 (Cauchy Sequence) Let \\((S, d)\\) be a metric space. A sequence \\(\\{x_n\\}_{n \\in \\mathbb{N}} \\subset S\\) is called a Cauchy sequence if for any \\(\\epsilon &gt; 0\\), there exists \\(N \\in \\mathbb{N}\\) such that \\[\n\\sup_{m, n \\geq N} d(x_m, x_n) &lt; \\epsilon.\n\\]\n\n\nTheorem 2 Let \\((S, d)\\) be a metric space, and let \\(\\{x_n\\} \\subset S\\) be a sequence.\n\nIf \\(\\{x_n\\}\\) converges, then \\(\\{x_n\\}\\) is a Cauchy sequence.\nIf \\(\\{x_n\\}\\) is a Cauchy sequence and has a convergent subsequence, then \\(\\{x_n\\}\\) converges.\n\n\n\nDefinition 9 (Completeness) A metric space \\((S, d)\\) is complete if every Cauchy sequence in \\(S\\) converges to a point of \\(S\\). A subset \\(E \\subset S\\) is complete if every Cauchy sequence in \\(E\\) converges to a point of \\(E\\).\n\n\nDefinition 10 (Open Cover) Let \\(S\\) be a topological space and \\(E \\subset S\\). An open cover of \\(E\\) is a collection \\(\\{G_\\alpha\\}_{\\alpha \\in I}\\) of open subsets of \\(S\\) such that \\(E \\subset \\bigcup_{\\alpha \\in I} G_\\alpha\\). A subcover is a subcollection \\(\\{G_\\alpha\\}_{\\alpha \\in J}\\), \\(J \\subset I\\), which is still an open cover of \\(E\\).\n\n\nDefinition 11 (Compactness) A topological space \\(S\\) is compact if every open cover has a finite subcover. A subset \\(E \\subset S\\) is compact if every open cover of \\(E\\) has a finite subcover.\n\n\nDefinition 12 (Lindelöf Space) A topological space \\(S\\) is called a Lindelöf space if every open cover has a countable subcover. A subset \\(E \\subset S\\) is Lindelöf if every open cover of \\(E\\) has a countable subcover.\n\n\nDefinition 13 (Countable Set) A set \\(A\\) is countable if there exists an injective map \\(f: A \\to \\mathbb{N}\\). A set that is not countable is uncountable.\n\n\nDefinition 14 (Dense Set) Let \\(S\\) be a topological space. A subset \\(A \\subset S\\) is dense in \\(S\\) if, for the closure \\(\\overline A\\), \\[\n\\overline A = S.\n\\]\n\n\nDefinition 15 (Separability) A topological space \\(S\\) is separable if it contains a countable dense subset. A subset \\(E \\subset S\\) is separable if it contains a countable dense subset \\(D \\subset E\\).\n\n\nTheorem 3 Let \\(S\\) be a topological space. Then, the following hold.\n\nIf \\(S\\) is a compact space, then a closed subset \\(E \\subset S\\) is compact.\nIf \\(S\\) is a Lindelöf space, then a closed subset \\(E \\subset S\\) is Lindelöf.\n\n\n\nTheorem 4 Let \\(S\\) be a metric space. Then, \\(S\\) is separable if and only if \\(S\\) is Lindelöf.\n\n\nDefinition 16 (Boundedness) Let \\((S, d)\\) be a metric space. A subset \\(E \\subset S\\) is bounded if there exists \\(r &gt; 0\\) such that \\[\nd(x, y) &lt; r, \\quad \\forall x, y \\in E.\n\\]\n\n\nDefinition 17 (Total Boundedness) Let \\((S, d)\\) be a metric space. A subset \\(E \\subset S\\) is totally bounded if, for any \\(\\epsilon &gt; 0\\), there exist finitely many points \\(x_1, \\dots, x_n \\in E\\) such that \\[\nE \\subset \\bigcup_{i=1}^n B_\\epsilon(x_i),\n\\] where \\(B_\\epsilon(x_i) = \\{x \\in S: d(x_i, x) &lt; \\epsilon\\}\\).\n\n\nTheorem 5 Every totally bounded set is bounded. The converse is not necessarily true.\n\n\nDefinition 18 (Sequential Compactness) Let \\(S\\) be a topological space. A subset \\(E \\subset S\\) is sequentially compact if every sequence in \\(E\\) has a convergent subsequence in \\(E\\).\n\n\nTheorem 6 (Heine-Borel Theorem) For a set \\(E\\) in the Euclidean space \\(\\mathbb{R}^k\\), the following are equivalent.\n\n\\(E\\) is compact.\n\\(E\\) is closed and bounded.\n\n\n\nTheorem 7 (Generalized Heine-Borel Theorem) For a set \\(E\\) in a metric space \\(S\\), the following are equivalent.\n\n\\(E\\) is compact.\n\\(E\\) is sequentially compact.\n\\(E\\) is complete and totally bounded.\n\n\n\nDefinition 19 (Polish Space) A Polish space is a topological space that is separable and metrizable in such a way that it becomes complete.\n\n\nRemark. More explicitly, a topological space \\((S, \\mathcal{T})\\) is called Polish if \\((S,\\mathcal{T})\\) is separable and there exists a metric \\(d\\) on \\(S\\) such that \\(\\mathcal{T}\\) is the topology induced by \\(d\\) and \\((S, d)\\) is complete.\n\n\nReferences\n\nRudin, W. (1976). Principles of Mathematical Analysis (3rd ed.). McGraw-Hill.\n…",
+    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\nReferences\n\nCasella, G., & Berger, R. L. (2002). Statistical inference (2nd ed.). Duxbury.\nBillingsley, P. (1999). Convergence of Probability Measures (2nd ed.). Wiley.\nDurrett, R. (2019). Probability: Theory and Examples (5th ed.). Cambridge University Press.\n김우철. 2021. 『수리통계학』. 서울: 민영사.",
     "crumbs": [
       "Notes",
-      "Mathematics",
-      "Basic Topology of Metric Spaces"
+      "Statistical Theory"
+    ]
+  },
+  {
+    "objectID": "notes/01-Math/index.html",
+    "href": "notes/01-Math/index.html",
+    "title": "Mathematics",
+    "section": "",
+    "text": "\\(\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\Var}{\\operatorname{Var}}\n\\newcommand{\\Cov}{\\operatorname{Cov}}\n\\newcommand{\\argmax}{\\operatorname*{arg\\,max}}\n\\newcommand{\\argmin}{\\operatorname*{arg\\,min}}\n\\newcommand{\\iid}{\\overset{\\text{iid}}{\\sim}}\n\\newcommand{\\coloneqq}{\\mathrel{\\vcenter{:}}=}\n\\)\n\n\n\n\n\nReferences\n\nRudin, W. (1976). Principles of Mathematical Analysis (3rd ed.). McGraw-Hill.\n…",
+    "crumbs": [
+      "Notes",
+      "Mathematics"
     ]
   },
   {

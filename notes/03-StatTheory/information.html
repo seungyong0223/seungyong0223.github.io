@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="SeungYong Oh">
-<meta name="dcterms.date" content="2026-11-22">
-<meta name="description" content="description">
+<meta name="dcterms.date" content="2026-11-29">
+<meta name="description" content="Score functions, Fisher information, and the Cramér-Rao lower bound">
 
-<title>Introduction – SeungYong Oh</title>
+<title>Information Inequality – SeungYong Oh</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -76,14 +76,43 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../_boxes.css">
-<meta property="og:title" content="Introduction – SeungYong Oh">
-<meta property="og:description" content="description">
+<meta property="og:title" content="Information Inequality – SeungYong Oh">
+<meta property="og:description" content="Score functions, Fisher information, and the Cramér-Rao lower bound">
 <meta property="og:site_name" content="SeungYong Oh">
-<meta name="twitter:title" content="Introduction – SeungYong Oh">
-<meta name="twitter:description" content="description">
+<meta name="twitter:title" content="Information Inequality – SeungYong Oh">
+<meta name="twitter:description" content="Score functions, Fisher information, and the Cramér-Rao lower bound">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -308,7 +337,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/03-StatTheory/index.html">Statistical Theory</a></li><li class="breadcrumb-item"><a href="../../notes/03-StatTheory/00-intro.html">Introduction</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/03-StatTheory/index.html">Statistical Theory</a></li><li class="breadcrumb-item"><a href="../../notes/03-StatTheory/information.html">Information Inequality</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -371,8 +400,8 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../notes/03-StatTheory/00-intro.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Introduction</span></a>
+  <a href="../../notes/03-StatTheory/information.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Information Inequality</span></a>
   </div>
 </li>
       </ul>
@@ -386,12 +415,6 @@ ul.task-list li input[type="checkbox"] {
           </a> 
       </div>
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../notes/04-Semiparametric/00-intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction</span></a>
-  </div>
-</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notes/04-Semiparametric/01-influence-functions.html" class="sidebar-item-text sidebar-link">
@@ -410,7 +433,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#definitions-and-theorems" id="toc-definitions-and-theorems" class="nav-link active" data-scroll-target="#definitions-and-theorems">Definitions and Theorems</a></li>
+  <li><a href="#information-inequality" id="toc-information-inequality" class="nav-link active" data-scroll-target="#information-inequality">Information Inequality</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -436,17 +459,19 @@ ul.task-list li input[type="checkbox"] {
 \)
 </div>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/03-StatTheory/index.html">Statistical Theory</a></li><li class="breadcrumb-item"><a href="../../notes/03-StatTheory/00-intro.html">Introduction</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/03-StatTheory/index.html">Statistical Theory</a></li><li class="breadcrumb-item"><a href="../../notes/03-StatTheory/information.html">Information Inequality</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Introduction</h1>
+<h1 class="title">Information Inequality</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Statistical Theory</div>
+    <div class="quarto-category">Information</div>
+    <div class="quarto-category">CRLB</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    description
+    Score functions, Fisher information, and the Cramér-Rao lower bound
   </div>
 </div>
 
@@ -463,7 +488,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 22, 2026</p>
+      <p class="date">November 29, 2026</p>
     </div>
   </div>
   
@@ -488,55 +513,293 @@ ul.task-list li input[type="checkbox"] {
 수식 매크로: \E \Var \Cov \argmax \argmin \iid  (notes/_macros.html 에서 추가·수정)
 블록 색: notes/_boxes.css 맨 위 변수에서 수정
 -->
-<section id="definitions-and-theorems" class="level2">
-<h2 class="anchored" data-anchor-id="definitions-and-theorems">Definitions and Theorems</h2>
-<!-- 
-::: {#def-expectation}
-## Expectation
-For a random variable $X$ with density $f(x)$, the expectation is defined as
-
-$$
-\E[X] = \int_{-\infty}^{\infty} x f(x)\, dx
-$$ {#eq-expectation}
-:::
-
-::: {#lem-linear-integral}
-For integrable $g, h$ and constants $a, b$,
-$\int (a g + b h) = a \int g + b \int h$.
-:::
-
-::: {#thm-linearity}
-## Linearity of Expectation
-For any constants $a, b$, $\E[aX + b] = a\E[X] + b$.
-:::
-
-::: {.proof}
-Follows from @eq-expectation and @lem-linear-integral.
-:::
-
-::: {#cor-centered}
-$\E[X - \E[X]] = 0$.
-:::
-
-::: {.remark}
-@thm-linearity does not require independence; compare with $\Var(X + Y) = \Var(X) + \Var(Y) + 2\Cov(X, Y)$.
-:::
-
-## Examples
-
-::: {#exm-normal}
-If $X_1, \dots, X_n \iid N(\mu, \sigma^2)$, then $\E[\bar X] = \mu$ and
-$\hat\mu_{\text{MLE}} = \argmax_\mu \ell(\mu) = \bar X$.
-:::
-
-## Related Labs
-
-- [Lab: Title](../../labs/lab-name.qmd) -->
+<section id="information-inequality" class="level2">
+<h2 class="anchored" data-anchor-id="information-inequality">Information Inequality</h2>
+<p>We have discussed several properties of “good” estimators, such as unbiasedness and minimum variance. We have also seen that the Rao-Blackwell and Lehmann-Scheffé theorems help us to find the UMVUE.</p>
+<p>Our next questions are:</p>
+<ul>
+<li>“How much can we reduce the variance of an unbiased estimator? Can it be made arbitrarily small?”</li>
+<li>“If not, is there a lower bound on the variance, and can we actually achieve it?”</li>
+</ul>
+<p>To answer the questions, we introduce score functions, Fisher information, and the information inequality. We will show that, under regularity conditions, the variance of any unbiased estimator is bounded below by the Cramér-Rao lower bound (CRLB). An unbiased estimator attaining this bound is called <em>efficient</em>.</p>
+<p>Let <span class="math inline">\(\Theta\)</span> be a parameter space, and <span class="math inline">\((\mathcal{X}, \mathcal{A}, P_\theta)\)</span> be a probability space for a true parameter <span class="math inline">\(\theta \in \Theta\)</span>. Let <span class="math inline">\(X\)</span> be a random vector taking values in <span class="math inline">\(\mathcal{X}\)</span> with distribution <span class="math inline">\(P_\theta\)</span>. Let <span class="math inline">\(X_1, \dots, X_n\)</span> be i.i.d. copies of <span class="math inline">\(X\)</span>, and denote <span class="math inline">\(\mathbb{X} = (X_1, \dots, X_n)\)</span>. Then, <span class="math inline">\(\mathbb{X} \sim P_\theta^n\)</span> where <span class="math inline">\(P_\theta^n\)</span> is a product measure <span class="math inline">\(P_\theta \otimes \dots \otimes P_\theta\)</span>. Denote the product probability space on which <span class="math inline">\(\mathbb{X}\)</span> takes values as <span class="math inline">\((\mathcal{X}^n, \mathcal{A}^n, P_\theta^n)\)</span>. Suppose there exists a dominating measure <span class="math inline">\(\mu\)</span> (Lebesgue measure for continuous and counting measure for discrete random variables) such that <span class="math inline">\(P_\theta \ll \mu\)</span>. Then, there exists a Radon-Nikodym derivative</p>
+<p><span class="math display">\[
+f(x; \theta) \coloneqq \frac{d P_\theta}{d \mu}(x).
+\]</span></p>
+<p>Denote <span class="math inline">\(\mu^n\)</span> for the product measure <span class="math inline">\(\mu \otimes \dots \otimes \mu\)</span>. Then, <span class="math inline">\(P_\theta^n \ll \mu^n\)</span>, and there exists a Radon-Nikodym derivative</p>
+<p><span class="math display">\[
+p_\theta^{(n)}(x) \coloneqq \frac{d P_\theta^n}{d \mu^n}(x).
+\]</span></p>
+<p>To begin with, we review maximum likelihood estimation for <span class="math inline">\(n\)</span> i.i.d. observations.</p>
+<div id="def-likelihood" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Likelihood Functions)</strong></span> Let <span class="math inline">\(X\)</span> be a random vector taking values in <span class="math inline">\(\mathcal{X} \subset \mathbb{R}^d\)</span> with a density <span class="math inline">\(f(\cdot; \theta), \theta \in \Theta\)</span>. Suppose <span class="math inline">\(x_1, \dots, x_n\)</span> be the <span class="math inline">\(n\)</span> i.i.d. observations. The <em>likelihood function</em> for the observations, <span class="math inline">\(L_n(\theta)\)</span>, is defined as</p>
+<p><span class="math display">\[
+L_n(\theta) \coloneqq \prod_{i=1}^n f(x_i; \theta), \quad \theta \in \Theta.
+\]</span></p>
+<p>By taking logarithm, the <em>log-likelihood function</em> <span class="math inline">\(l_n(\theta)\)</span> is defined as</p>
+<p><span class="math display">\[
+l_n(\theta) \coloneqq \log L_n(\theta) = \sum_{i=1}^n \log f(x_i; \theta), \quad \theta \in \Theta.
+\]</span></p>
+</div>
+<div id="def-mle" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Maximum Likelihood Estimator (MLE))</strong></span> Let <span class="math inline">\(L_n(\theta), \theta \in \Theta\)</span> is the likelihood function of <span class="math inline">\(n\)</span> observations. The <em>maximum likelihood estimator (MLE)</em> <span class="math inline">\(\hat \theta\)</span> for <span class="math inline">\(\theta\)</span> is defined as</p>
+<p><span class="math display">\[
+\hat \theta \coloneqq \argmax_{\theta \in \Theta} L_n(\theta) = \argmax_{\theta \in \Theta} l_n(\theta).
+\]</span></p>
+</div>
+<div id="def-regularity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Regularity Conditions)</strong></span> Let <span class="math inline">\(X\)</span> be a random vector taking values in <span class="math inline">\(\mathcal{X} \subset \mathbb{R}^d\)</span> with a density <span class="math inline">\(f(\cdot; \theta), \theta \in \Theta\)</span>. We say that the model <span class="math inline">\(\{f(\cdot; \theta): \theta \in \Theta\}\)</span> is <em>regular</em> if it satisfies the following conditions.</p>
+<ul>
+<li><p><em>R0.</em> (Identifiability) The map <span class="math inline">\(\theta \mapsto f(\cdot; \theta)\)</span> is one-to-one (i.e., <span class="math inline">\(\theta_1 \neq \theta_2 \implies f(\cdot; \theta_1) \neq f(\cdot; \theta_2)\)</span>).</p></li>
+<li><p><em>R1.</em> (Common Support) The support <span class="math inline">\(\mathcal{X}_\theta \coloneqq \{x \in \mathcal{X}: f(x; \theta) &gt; 0\}\)</span> does not depend on <span class="math inline">\(\theta\)</span>.</p></li>
+<li><p><em>R2.</em> (Open Parameter Space) The parameter space <span class="math inline">\(\Theta \subset \mathbb{R}^k\)</span> is a <span class="math inline">\(k\)</span>-dimensional open set.</p></li>
+<li><p><em>R3.</em> (Differentiability) For each <span class="math inline">\(x \in \mathcal{X}_\theta\)</span>, <span class="math inline">\(f(x; \theta)\)</span> is twice continuously differentiable in <span class="math inline">\(\theta\)</span> for all <span class="math inline">\(\theta \in \Theta\)</span>, so that the first- and second-order derivatives of the log-likelihood,</p>
+<p><span class="math display">\[
+\frac{\partial}{\partial \theta} \log f(x; \theta), \text{ and }
+    \frac{\partial^2}{\partial \theta^2} \log f(x; \theta),
+\]</span></p>
+<p>are well-defined on <span class="math inline">\(\mathcal{X}_\theta\)</span>.</p></li>
+<li><p><em>R4.</em> (Interchangeability) The order of differentiation (w.r.t. <span class="math inline">\(\theta\)</span>) and integration (w.r.t. <span class="math inline">\(x\)</span>) can be interchanged, i.e., for all <span class="math inline">\(j, l = 1, \dots, k\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\partial}{\partial \theta^j} \int_{\mathcal{X}} f(x;\theta)\, d\mu(x)
+    &amp;= \int_{\mathcal{X}} \frac{\partial}{\partial \theta^j} f(x;\theta)\, d\mu(x), \\
+\frac{\partial^2}{\partial \theta^j \partial \theta^l} \int_{\mathcal{X}} f(x;\theta)\, d\mu(x)
+    &amp;= \int_{\mathcal{X}} \frac{\partial^2}{\partial \theta^j \partial \theta^l} f(x;\theta)\, d\mu(x)
+\end{aligned}
+\]</span></p></li>
+<li><p><em>R5.</em> (Positive Definite &amp; Finite Information) The Fisher information matrix,</p>
+<p><span class="math display">\[
+I(\theta) \coloneqq \Var_\theta\left[\frac{\partial}{\partial \theta} \log f(X;\theta)\right],
+\]</span></p>
+<p>is well-defined, finite, and positive definite for all <span class="math inline">\(\theta \in \Theta\)</span>.</p></li>
+</ul>
+</div>
+<div id="def-score" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Score Function)</strong></span> Under the regularity conditions <em>R0 - R3</em>, the <em>score function</em> <span class="math inline">\(S(\theta; X)\)</span> of <span class="math inline">\(X\)</span> is defined as</p>
+<p><span class="math display">\[
+S(\theta; X) = \nabla_\theta \log f(X; \theta).
+\]</span></p>
+<p>We write <span class="math inline">\(S(\theta)\)</span> for <span class="math inline">\(S(\theta; X)\)</span> when there is no ambiguity.</p>
+</div>
+<div id="thm-zero-mean" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Zero Mean Property)</strong></span> Under the regularity conditions <em>R0 - R4</em>, it holds</p>
+<p><span class="math display">\[
+\E_\theta[S(\theta)] = 0.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(S(\theta) = \nabla_\theta \log f(X; \theta) \in \mathbb{R}^k\)</span>, it suffices to show that</p>
+<p><span class="math display">\[
+\E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(X; \theta) \right] = 0, \quad \forall j = 1, \dots, k.
+\]</span></p>
+<p>By the regularity conditions, it holds</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int_{\mathcal{X}} \left\{ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \right\} f(x; \theta) \, d\mu(x)
+    &amp;= \int_{\mathcal{X}} \frac{\partial}{\partial \theta_j} f(x; \theta) \, d\mu(x) \\
+    &amp;= \frac{\partial}{\partial \theta_j} \int_{\mathcal{X}} f(x; \theta) \, d\mu(x) \\
+    &amp;= 0.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="def-fisher-information" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Fisher Information)</strong></span> Under the regularity conditions <em>R0 - R5</em>, the <em>Fisher information</em> <span class="math inline">\(I(\theta)\)</span> of <span class="math inline">\(X\)</span> is defined as the variance of the score function, that is,</p>
+<p><span class="math display">\[
+I(\theta) = \Var_\theta(S(\theta))
+    = \E_\theta \left[ S(\theta) S(\theta)^\top \right].
+\]</span></p>
+</div>
+<div id="thm-fisher-identity" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Fisher’s Identity)</strong></span> Under the regularity conditions <em>R0 - R5</em>, it holds</p>
+<p><span class="math display">\[
+I(\theta) = -\E \left[ \nabla_\theta^2 \log f(X; \theta) \right]
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(I(\theta) \in \mathbb{R}^{k \times k}\)</span>, it suffices to show that</p>
+<p><span class="math display">\[
+\E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(X; \theta) \cdot \frac{\partial}{\partial \theta_l} \log f(X; \theta) \right]
+    = - \E \left[ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(X; \theta) \right],
+    \quad \forall j, l = 1, \dots, k.
+\]</span></p>
+<p>By differentiating the zero mean property of the score function <span class="math inline">\(S(\theta)\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+0 &amp;= \frac{\partial}{\partial \theta_l} \E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(X; \theta) \right] \\
+    &amp;= \frac{\partial}{\partial \theta_l} \int_{\mathcal{X}} \left\{ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \right\} f(x; \theta) \, d\mu(x) \\
+    &amp;= \int_{\mathcal{X}} \frac{\partial}{\partial \theta_l} \left[ \left\{ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \right\} f(x; \theta) \right] \, d\mu(x) \\
+    &amp;= \int_{\mathcal{X}}
+        \left\{ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(x; \theta) \cdot f(x; \theta) + \frac{\partial}{\partial \theta_j} \log f(x; \theta) \frac{\partial}{\partial \theta_l} f(x; \theta) \right\} \, d\mu(x).
+\end{aligned}
+\]</span></p>
+<p>Note that <span class="math inline">\(\frac{\partial}{\partial \theta_l} \log f(x; \theta) = \frac{1}{f(x; \theta)} \cdot \frac{\partial}{\partial \theta_l} f(x; \theta)\)</span>. Hence, it follows that</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int_{\mathcal{X}}
+        \left\{ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(x; \theta) + \frac{\partial}{\partial \theta_j} \log f(x; \theta) \frac{\partial}{\partial \theta_l} \log f(x; \theta) \right\} f(x; \theta) \, d\mu(x)
+    &amp;= 0 \\
+\E_\theta \left[ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(x; \theta) \right]
+    + \E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \cdot \frac{\partial}{\partial \theta_l} \log f(x; \theta) \right] = 0.
+\end{aligned}
+\]</span></p>
+<p>Therefore</p>
+<p><span class="math display">\[
+\E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \cdot \frac{\partial}{\partial \theta_l} \log f(x; \theta) \right]
+    = -  \E_\theta \left[ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(x; \theta) \right],
+\]</span></p>
+<p>and it completes the proof.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span></p>
+<ol type="1">
+<li><p>Score function <span class="math inline">\(S(\theta)\)</span> and information <span class="math inline">\(I(\theta)\)</span> for i.i.d. <span class="math inline">\(X_1, \dots, X_n\)</span>.</p>
+<p>Let <span class="math inline">\(l_n(\theta) \coloneqq \sum_{i=1}^n \log f(X_i; \theta)\)</span>, and define <span class="math inline">\(S_n(\theta; \mathbb{X})\)</span> as</p>
+<p><span class="math display">\[
+S_n(\theta; \mathbb{X}) \coloneqq \sum_{i=1}^n \nabla_\theta \log f(X_i; \theta),
+\]</span></p>
+<p>and define <span class="math inline">\(I_n(\theta)\)</span> as</p>
+<p><span class="math display">\[
+I_n(\theta) \coloneqq \Var_\theta (S_n(\theta; \mathbb{X})).
+\]</span></p>
+<p>Then, <span class="math inline">\(\E [S_n(\theta; \mathbb{X})] = 0\)</span> and <span class="math inline">\(I_n(\theta) = n I(\theta)\)</span>. We write <span class="math inline">\(S_n(\theta)\)</span> for <span class="math inline">\(S_n(\theta; \mathbb{X})\)</span> when there is no ambiguity.</p></li>
+<li><p>Asymptotic Properties of <span class="math inline">\(S(\theta)\)</span>.</p>
+<p>For a fixed <span class="math inline">\(\theta \in \Theta\)</span>, a score function <span class="math inline">\(S(\theta) = \nabla_\theta \log f(X; \theta)\)</span> can be considered as a random vector. When <span class="math inline">\(X_1, \dots, X_n\)</span> are i.i.d.,</p>
+<p><span class="math display">\[
+Y_i \coloneqq \nabla_\theta \log f(X_i; \theta), \qquad i = 1, \dots, n,
+\]</span></p>
+<p>are also i.i.d. By differentiating the log-likelihood function <span class="math inline">\(l_n(\theta)\)</span> defined above, we have</p>
+<p><span class="math display">\[
+\nabla_\theta \, l_n(\theta) = \sum_{i=1}^n \nabla_\theta \log f(x_i; \theta) = \sum_{i=1}^n Y_i.
+\]</span></p>
+<p>Since <span class="math inline">\(\E |Y_i|^2 &lt; \infty\)</span> by the regularity condition (<em>R5</em>), we can apply the strong law of large numbers (SLLN) or the central limit theorem (CLT). That is, for <span class="math inline">\(\overline Y_n \coloneqq n^{-1} \sum_{i=1}^n Y_i\)</span>,</p>
+<p><span class="math display">\[
+\overline Y_n \xrightarrow{a.s.} \E_\theta Y_1 = 0, \qquad
+\sqrt{n} \, \overline Y_n \xrightarrow{d} Z, Z \sim N(0, I(\theta)).
+\]</span></p>
+<p>This result is the basis of the MLE-based statistical testing, score test (a.k.a. Rao test). We will discuss the asymptotic properties related to MLE more precisely later in the note.</p></li>
+</ol>
+</div>
+<div id="thm-info-ineq-1d" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (Information Inequality in <span class="math inline">\(\mathbb{R}\)</span>)</strong></span> Assume the regularity conditions <em>R0 - R5</em>. Let <span class="math inline">\(\theta \in \Theta \subset \mathbb{R}\)</span> and <span class="math inline">\(g: \Theta \to \mathbb{R}\)</span>. Let <span class="math inline">\(\hat g = \hat g(\mathbb{X})\)</span> be an estimator of <span class="math inline">\(g = g(\theta)\)</span>. Then, for the variance of the estimator <span class="math inline">\(\hat g\)</span> holds</p>
+<p><span class="math display">\[
+\Var_\theta (\hat g(\mathbb{X})) \geq \frac{\{m'_{\hat g}(\theta)\}^2}{I_n(\theta)},
+\]</span></p>
+<p>where <span class="math inline">\(m_{\hat g}(\theta) = \E_\theta[\hat g(\mathbb{X})]\)</span> and <span class="math inline">\(I_n(\theta) = n I(\theta)\)</span>. The lower bound is commonly called as the Cramér-Rao lower bound (CRLB). When <span class="math inline">\(g(\theta) = \theta\)</span> and <span class="math inline">\(\hat g\)</span> is unbiased, it reduces to</p>
+<p><span class="math display">\[
+\Var_\theta (\hat g(\mathbb{X})) \geq \frac{1}{I_n(\theta)}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The expectation of <span class="math inline">\(\hat g\)</span> can be written as</p>
+<p><span class="math display">\[
+\begin{aligned}
+    m_{\hat g}(\theta)
+        = \E_\theta[\hat g(\mathbb{X})]
+        = \int_{\mathcal{X}^n} \hat g(x) \, d P_\theta^n(x)
+        = \int_{\mathcal{X}^n} \hat g(x) p_\theta^{(n)}(x) \, d \mu(x),
+\end{aligned}
+\]</span></p>
+<p>where <span class="math inline">\(p_\theta^{(n)} = dP_\theta^n / d\mu\)</span> is a density of <span class="math inline">\(\mathbb{X}\)</span>. By differentiating with respect to <span class="math inline">\(\theta\)</span>, it follows</p>
+<p><span class="math display">\[
+\begin{aligned}
+    m_{\hat g}'(\theta)
+        &amp;= \int_{\mathcal{X}^n} \hat g(x) \frac{\partial}{\partial \theta} p_\theta^{(n)}(x) \, d \mu(x) \\
+        &amp;= \int_{\mathcal{X}^n} \hat g(x) S_n(\theta; x) p_\theta^{(n)}(x) \, d \mu(x) \\
+        &amp;= \E_\theta [\hat g(\mathbb{X}) S_n(\theta; \mathbb{X})].
+\end{aligned}
+\]</span></p>
+<p>It holds that</p>
+<p><span class="math display">\[
+\mathrm{Cov}_\theta (\hat g (\mathbb{X}), S_n(\theta; \mathbb{X}))
+    = \E_\theta [\{\hat g(\mathbb{X}) - m_{\hat g}(\theta)\} \cdot S_n(\theta; \mathbb{X})] = m_{\hat g}'(\theta),
+\]</span></p>
+<p>by the zero mean property. Also, the Cauchy-Schwarz inequality implies that</p>
+<p><span class="math display">\[
+\{m_{\hat g}'(\theta)\}^2 = \mathrm{Cov}_\theta (\hat g (\mathbb{X}), S_n(\theta; \mathbb{X}))^2 \leq \Var_\theta(\hat g (\mathbb{X})) \Var_\theta(S_n(\theta; \mathbb{X})).
+\]</span></p>
+<p>Therefore</p>
+<p><span class="math display">\[
+\Var_\theta(\hat g(\mathbb{X})) \geq \frac{\{m_{\hat g}'(\theta)\}^2}{I_n(\theta)}.
+\]</span></p>
+<p>When <span class="math inline">\(g(\theta) = \theta\)</span> and <span class="math inline">\(\hat g\)</span> is unbiased, <span class="math inline">\(m_{\hat g}'(\theta) = 1\)</span> and it completes the proof.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>To handle the multivariate cases, we organize some notations. For random vectors <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> taking values in <span class="math inline">\(\mathbb{R}^{m \times 1}\)</span> and <span class="math inline">\(\mathbb{R}^{k \times 1}\)</span>, respectively, we denote the covariance matrix as</p>
+<p><span class="math display">\[
+\Var(U) \coloneqq \E[(U - \E U)(U - \E U)^\top], \quad
+\Var(V) \coloneqq \E[(V - \E V)(V - \E V)^\top].
+\]</span></p>
+<p>We denote the cross-covariance matrix as</p>
+<p><span class="math display">\[
+\mathrm{Cov}(U, V) \coloneqq \E[(U - \E U)(V - \E V)^\top].
+\]</span></p>
+</div>
+<div id="lem-cov-ineq" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 1</strong></span> Let <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> be random vectors taking values in <span class="math inline">\(\mathbb{R}^{m \times 1}\)</span> and <span class="math inline">\(\mathbb{R}^{k \times 1}\)</span>, respectively. Suppose <span class="math inline">\(\Var(U), \Var(V)\)</span> are finite, and <span class="math inline">\(\Var(V)\)</span> is positive definite. Then, it holds</p>
+<p><span class="math display">\[
+\Var(U) \succeq \mathrm{Cov}(U, V) \Var(V)^{-1} \mathrm{Cov}(V, U).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For any <span class="math inline">\(A \in \mathbb{R}^{m \times k}\)</span>, it holds</p>
+<p><span class="math display">\[
+\Var(U - AV) \succeq 0.
+\]</span></p>
+<p>Then, it follows that</p>
+<p><span class="math display">\[
+    \Var(U - AV) = \Var(U) - A \mathrm{Cov}(V, U) - \mathrm{Cov}(U, V) A^\top + A \Var (V) A^\top \succeq 0.
+\]</span></p>
+<p>By letting <span class="math inline">\(A = \mathrm{Cov}(U, V) \Var(V)^{-1}\)</span>, it completes the proof.</p>
+</div>
+<div id="thm-info-ineq-kd" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (Information Inequality in <span class="math inline">\(\mathbb{R}^k\)</span>)</strong></span> Assume the regularity conditions <em>R0 - R5</em>. Let <span class="math inline">\(\theta \in \Theta \subset \mathbb{R}^k\)</span> and <span class="math inline">\(g: \Theta \to \mathbb{R}^m\)</span>. Let <span class="math inline">\(\hat g = \hat g(\mathbb{X})\)</span> be an estimator of <span class="math inline">\(g = g(\theta)\)</span>. Then, for the variance of the estimator <span class="math inline">\(\hat g\)</span> holds</p>
+<p><span class="math display">\[
+\Var_\theta(\hat g (\mathbb{X})) \succeq
+    D_\theta m_{\hat g}(\theta) I_n(\theta)^{-1} D_\theta m_{\hat g}(\theta)^\top.
+\]</span></p>
+<p>The lower bound is commonly called as the Cramér-Rao lower bound (CRLB). When <span class="math inline">\(g(\theta) = \theta\)</span> and <span class="math inline">\(\hat g\)</span> is unbiased, it reduces to</p>
+<p><span class="math display">\[
+\Var_\theta (\hat g(\mathbb{X})) \succeq I_n(\theta)^{-1}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The expectation of <span class="math inline">\(\hat g\)</span> can be written as</p>
+<p><span class="math display">\[
+\begin{aligned}
+    m_{\hat g}(\theta)
+        = \E_\theta[\hat g(\mathbb{X})]
+        = \int_{\mathcal{X}^n} \hat g(x) \, d P_\theta^n(x)
+        = \int_{\mathcal{X}^n} \hat g(x) p_\theta^{(n)}(x) \, d \mu(x),
+\end{aligned}
+\]</span></p>
+<p>where <span class="math inline">\(p_\theta^{(n)} = dP_\theta^n / d\mu\)</span> is a density of <span class="math inline">\(\mathbb{X}\)</span>. By differentiating with respect to <span class="math inline">\(\theta\)</span>, it follows</p>
+<p><span class="math display">\[
+\begin{aligned}
+    D_\theta m_{\hat g}(\theta)
+        &amp;= \int_{\mathcal{X}^n} \hat g(x) D_\theta p_\theta^{(n)}(x) \, d \mu(x) \\
+        &amp;= \int_{\mathcal{X}^n} \hat g(x) S_n(\theta; x)^\top p_\theta^{(n)}(x) \, d \mu(x) \\
+        &amp;= \E_\theta [\hat g(\mathbb{X}) S_n(\theta; \mathbb{X})^\top].
+\end{aligned}
+\]</span></p>
+<p>Note that <span class="math inline">\(\hat g(x) \in \mathbb{R}^{m \times 1}\)</span> and <span class="math inline">\(S_n(\theta; x)^\top \in \mathbb{R}^{1 \times k}\)</span> for <span class="math inline">\(x \in \mathcal{X}^n\)</span>, and thus <span class="math inline">\(D_\theta m_{\hat g}(\theta)\)</span> is a <span class="math inline">\(m \times k\)</span> matrix. Then, it holds that</p>
+<p><span class="math display">\[
+\mathrm{Cov}_\theta (\hat g (\mathbb{X}), S_n(\theta; \mathbb{X}))
+    = \E_\theta [\{\hat g(\mathbb{X}) - m_{\hat g}(\theta)\} S_n(\theta; \mathbb{X})^\top] = D_\theta m_{\hat g}(\theta),
+\]</span></p>
+<p>by the zero mean property. By letting <span class="math inline">\(U = \hat g(\mathbb{X})\)</span> and <span class="math inline">\(V = S_n(\theta; \mathbb{X})\)</span>, the lemma implies that</p>
+<p><span class="math display">\[
+\Var_\theta(\hat g (\mathbb{X})) \succeq
+    D_\theta m_{\hat g}(\theta) I_n(\theta)^{-1} D_\theta m_{\hat g}(\theta)^\top.
+\]</span></p>
+<p>When <span class="math inline">\(g(\theta) = \theta\)</span> and <span class="math inline">\(\hat g\)</span> is unbiased, <span class="math inline">\(D_\theta m_{\hat g}(\theta) = I^{k \times k}\)</span> and it completes the proof.</p>
+</div>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>Billingsley, P. (1999). Convergence of Probability Measures (2nd ed.). Wiley.</li>
+<li>Casella, G., &amp; Berger, R. L. (2002). Statistical inference (2nd ed.). Duxbury.</li>
+<li>김우철. 2021. 『수리통계학』. 서울: 민영사.</li>
 </ul>
 
 
