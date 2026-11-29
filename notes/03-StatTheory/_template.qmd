@@ -1,13 +1,18 @@
 ---
+# 새 노트: 이 파일을 과목 폴더에 복사해 저장 (예: notes/03-StatTheory/01-sufficiency.qmd)
 # 한국어로 쓰는 노트라면 아래에 lang: ko 추가 → "정리 1", "증명" 등으로 표시
-title: "Introduction"
-description: "description"
-date: 2026-11-26
-# 과목 카테고리는 폴더의 _metadata.yml이 자동으로 붙임 ( → Semiparametric Theory)
+title: "Note Title"
+description: "One-line summary of the note"
+date: 2026-11-22
+# 과목 카테고리는 폴더의 _metadata.yml이 자동으로 붙임 (03-StatTheory → Statistical Theory)
 # 세부 주제 태그가 필요할 때만 주석 해제 → 과목 카테고리에 추가로 붙음
-# categories: [Semiparametric Theory]
-# draft: true 
+# categories: [Estimation]
+draft: true                     # 공개할 때 이 줄 삭제
 ---
+
+## Overview
+
+What this note covers.
 
 <!--
 블록 양식 (번호·참조 있음: #접두어-이름 / 번호 없음: .클래스)
@@ -25,7 +30,6 @@ date: 2026-11-26
 
 ## Definitions and Theorems
 
-<!-- 
 ::: {#def-expectation}
 ## Expectation
 For a random variable $X$ with density $f(x)$, the expectation is defined as
@@ -66,8 +70,8 @@ $\hat\mu_{\text{MLE}} = \argmax_\mu \ell(\mu) = \bar X$.
 
 ## Related Labs
 
-- [Lab: Title](../../labs/lab-name.qmd) -->
+- [Lab: Title](../../labs/lab-name.qmd)
 
 ## References
 
-- Tsiatis, (2006)
+- Casella, G., & Berger, R. L. (2002). *Statistical Inference* (2nd ed.).

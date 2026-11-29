@@ -6,7 +6,10 @@ toc: false
 
 **References**
 
+- Casella, G., & Berger, R. L. (2002). Statistical inference (2nd ed.). Duxbury.
+
 - Billingsley, P. (1999). Convergence of Probability Measures (2nd ed.). Wiley.
 
 - Durrett, R. (2019). *Probability: Theory and Examples* (5th ed.). Cambridge University Press.
-    
+
+- 김우철. 2021. 『수리통계학』. 서울: 민영사.

@@ -1,0 +1,415 @@
+---
+title: "Information Inequality"
+description: "Score functions, Fisher information, and the Cramér-Rao lower bound"
+date: 2026-11-29
+# 과목 카테고리는 폴더의 _metadata.yml이 자동으로 붙임 (03-StatTheory → Statistical Theory)
+# 세부 주제 태그가 필요할 때만 주석 해제 → 과목 카테고리에 추가로 붙음
+categories: [Information, CRLB]
+# draft: true 
+---
+
+<!--
+블록 양식 (번호·참조 있음: #접두어-이름 / 번호 없음: .클래스)
+  Definition  ::: {#def-이름}    참조 @def-이름
+  Theorem     ::: {#thm-이름}    참조 @thm-이름
+  Lemma       ::: {#lem-이름}    참조 @lem-이름
+  Corollary   ::: {#cor-이름}    참조 @cor-이름
+  Example     ::: {#exm-이름}    참조 @exm-이름
+  Remark      ::: {.remark}
+  Proof       ::: {.proof}
+블록 안 첫 줄의 "## 이름"은 괄호 속 이름으로 표시됨 → "Definition 1 (Expectation)"
+수식 매크로: \E \Var \Cov \argmax \argmin \iid  (notes/_macros.html 에서 추가·수정)
+블록 색: notes/_boxes.css 맨 위 변수에서 수정
+-->
+
+## Information Inequality
+
+We have discussed several properties of "good" estimators, such as unbiasedness and minimum variance. We have also seen that the Rao-Blackwell and Lehmann-Scheffé theorems help us to find the UMVUE.
+
+Our next questions are:
+
+- "How much can we reduce the variance of an unbiased estimator? Can it be made arbitrarily small?"
+- "If not, is there a lower bound on the variance, and can we actually achieve it?"
+
+To answer the questions, we introduce score functions, Fisher information, and the information inequality. We will show that, under regularity conditions, the variance of any unbiased estimator is bounded below by the Cramér-Rao lower bound (CRLB). An unbiased estimator attaining this bound is called *efficient*.
+
+Let $\Theta$ be a parameter space, and $(\mathcal{X}, \mathcal{A}, P_\theta)$ be a probability space for a true parameter $\theta \in \Theta$. Let $X$ be a random vector taking values in $\mathcal{X}$ with distribution $P_\theta$. Let $X_1, \dots, X_n$ be i.i.d. copies of $X$, and denote $\mathbb{X} = (X_1, \dots, X_n)$. Then, $\mathbb{X} \sim P_\theta^n$ where $P_\theta^n$ is a product measure $P_\theta \otimes \dots \otimes P_\theta$. Denote the product probability space on which $\mathbb{X}$ takes values as $(\mathcal{X}^n, \mathcal{A}^n, P_\theta^n)$. Suppose there exists a dominating measure $\mu$ (Lebesgue measure for continuous and counting measure for discrete random variables) such that $P_\theta \ll \mu$. Then, there exists a Radon-Nikodym derivative
+
+$$
+f(x; \theta) \coloneqq \frac{d P_\theta}{d \mu}(x).
+$$
+
+Denote $\mu^n$ for the product measure $\mu \otimes \dots \otimes \mu$. Then, $P_\theta^n \ll \mu^n$, and there exists a Radon-Nikodym derivative
+
+$$
+p_\theta^{(n)}(x) \coloneqq \frac{d P_\theta^n}{d \mu^n}(x).
+$$
+
+To begin with, we review maximum likelihood estimation for $n$ i.i.d. observations.
+
+::: {#def-likelihood}
+## Likelihood Functions
+Let $X$ be a random vector taking values in $\mathcal{X} \subset \mathbb{R}^d$ with a density $f(\cdot; \theta), \theta \in \Theta$. Suppose $x_1, \dots, x_n$ be the $n$ i.i.d. observations. The *likelihood function* for the observations, $L_n(\theta)$, is defined as
+
+$$
+L_n(\theta) \coloneqq \prod_{i=1}^n f(x_i; \theta), \quad \theta \in \Theta.
+$$
+
+By taking logarithm, the *log-likelihood function* $l_n(\theta)$ is defined as
+
+$$
+l_n(\theta) \coloneqq \log L_n(\theta) = \sum_{i=1}^n \log f(x_i; \theta), \quad \theta \in \Theta.
+$$
+:::
+
+::: {#def-mle}
+## Maximum Likelihood Estimator (MLE)
+Let $L_n(\theta), \theta \in \Theta$ is the likelihood function of $n$ observations. The *maximum likelihood estimator (MLE)* $\hat \theta$ for $\theta$ is defined as
+
+$$
+\hat \theta \coloneqq \argmax_{\theta \in \Theta} L_n(\theta) = \argmax_{\theta \in \Theta} l_n(\theta).
+$$
+:::
+
+::: {#def-regularity}
+## Regularity Conditions
+Let $X$ be a random vector taking values in $\mathcal{X} \subset \mathbb{R}^d$ with a density $f(\cdot; \theta), \theta \in \Theta$. We say that the model $\{f(\cdot; \theta): \theta \in \Theta\}$ is *regular* if it satisfies the following conditions.
+
+- *R0.* (Identifiability)
+  The map $\theta \mapsto f(\cdot; \theta)$ is one-to-one (i.e., $\theta_1 \neq \theta_2 \implies f(\cdot; \theta_1) \neq f(\cdot; \theta_2)$).
+- *R1.* (Common Support)
+  The support $\mathcal{X}_\theta \coloneqq \{x \in \mathcal{X}: f(x; \theta) > 0\}$ does not depend on $\theta$.
+- *R2.* (Open Parameter Space)
+  The parameter space $\Theta \subset \mathbb{R}^k$ is a $k$-dimensional open set.
+- *R3.* (Differentiability)
+  For each $x \in \mathcal{X}_\theta$, $f(x; \theta)$ is twice continuously differentiable in $\theta$ for all $\theta \in \Theta$, so that the first- and second-order derivatives of the log-likelihood,
+
+  $$
+  \frac{\partial}{\partial \theta} \log f(x; \theta), \text{ and }
+      \frac{\partial^2}{\partial \theta^2} \log f(x; \theta),
+  $$
+
+  are well-defined on $\mathcal{X}_\theta$.
+- *R4.* (Interchangeability)
+  The order of differentiation (w.r.t. $\theta$) and integration (w.r.t. $x$) can be interchanged, i.e., for all $j, l = 1, \dots, k$,
+
+  $$
+  \begin{aligned}
+  \frac{\partial}{\partial \theta^j} \int_{\mathcal{X}} f(x;\theta)\, d\mu(x)
+      &= \int_{\mathcal{X}} \frac{\partial}{\partial \theta^j} f(x;\theta)\, d\mu(x), \\
+  \frac{\partial^2}{\partial \theta^j \partial \theta^l} \int_{\mathcal{X}} f(x;\theta)\, d\mu(x)
+      &= \int_{\mathcal{X}} \frac{\partial^2}{\partial \theta^j \partial \theta^l} f(x;\theta)\, d\mu(x)
+  \end{aligned}
+  $$
+
+- *R5.* (Positive Definite & Finite Information)
+  The Fisher information matrix,
+
+  $$
+  I(\theta) \coloneqq \Var_\theta\left[\frac{\partial}{\partial \theta} \log f(X;\theta)\right],
+  $$
+
+  is well-defined, finite, and positive definite for all $\theta \in \Theta$.
+:::
+
+::: {#def-score}
+## Score Function
+Under the regularity conditions *R0 - R3*, the *score function* $S(\theta; X)$ of $X$ is defined as
+
+$$
+S(\theta; X) = \nabla_\theta \log f(X; \theta).
+$$
+
+We write $S(\theta)$ for $S(\theta; X)$ when there is no ambiguity.
+:::
+
+::: {#thm-zero-mean}
+## Zero Mean Property
+Under the regularity conditions *R0 - R4*, it holds
+
+$$
+\E_\theta[S(\theta)] = 0.
+$$
+:::
+
+::: {.proof}
+For $S(\theta) = \nabla_\theta \log f(X; \theta) \in \mathbb{R}^k$, it suffices to show that
+
+$$
+\E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(X; \theta) \right] = 0, \quad \forall j = 1, \dots, k.
+$$
+
+By the regularity conditions, it holds
+
+$$
+\begin{aligned}
+\int_{\mathcal{X}} \left\{ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \right\} f(x; \theta) \, d\mu(x)
+    &= \int_{\mathcal{X}} \frac{\partial}{\partial \theta_j} f(x; \theta) \, d\mu(x) \\
+    &= \frac{\partial}{\partial \theta_j} \int_{\mathcal{X}} f(x; \theta) \, d\mu(x) \\
+    &= 0.
+\end{aligned}
+$$
+:::
+
+::: {#def-fisher-information}
+## Fisher Information
+Under the regularity conditions *R0 - R5*, the *Fisher information* $I(\theta)$ of $X$ is defined as the variance of the score function, that is,
+
+$$
+I(\theta) = \Var_\theta(S(\theta))
+    = \E_\theta \left[ S(\theta) S(\theta)^\top \right].
+$$
+:::
+
+::: {#thm-fisher-identity}
+## Fisher's Identity
+Under the regularity conditions *R0 - R5*, it holds
+
+$$
+I(\theta) = -\E \left[ \nabla_\theta^2 \log f(X; \theta) \right]
+$$
+:::
+
+::: {.proof}
+For $I(\theta) \in \mathbb{R}^{k \times k}$, it suffices to show that
+
+$$
+\E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(X; \theta) \cdot \frac{\partial}{\partial \theta_l} \log f(X; \theta) \right]
+    = - \E \left[ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(X; \theta) \right],
+    \quad \forall j, l = 1, \dots, k.
+$$
+
+By differentiating the zero mean property of the score function $S(\theta)$, we have
+
+$$
+\begin{aligned}
+0 &= \frac{\partial}{\partial \theta_l} \E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(X; \theta) \right] \\
+    &= \frac{\partial}{\partial \theta_l} \int_{\mathcal{X}} \left\{ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \right\} f(x; \theta) \, d\mu(x) \\
+    &= \int_{\mathcal{X}} \frac{\partial}{\partial \theta_l} \left[ \left\{ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \right\} f(x; \theta) \right] \, d\mu(x) \\
+    &= \int_{\mathcal{X}}
+        \left\{ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(x; \theta) \cdot f(x; \theta) + \frac{\partial}{\partial \theta_j} \log f(x; \theta) \frac{\partial}{\partial \theta_l} f(x; \theta) \right\} \, d\mu(x).
+\end{aligned}
+$$
+
+Note that $\frac{\partial}{\partial \theta_l} \log f(x; \theta) = \frac{1}{f(x; \theta)} \cdot \frac{\partial}{\partial \theta_l} f(x; \theta)$. Hence, it follows that
+
+$$
+\begin{aligned}
+\int_{\mathcal{X}}
+        \left\{ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(x; \theta) + \frac{\partial}{\partial \theta_j} \log f(x; \theta) \frac{\partial}{\partial \theta_l} \log f(x; \theta) \right\} f(x; \theta) \, d\mu(x)
+    &= 0 \\
+\E_\theta \left[ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(x; \theta) \right]
+    + \E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \cdot \frac{\partial}{\partial \theta_l} \log f(x; \theta) \right] = 0.
+\end{aligned}
+$$
+
+Therefore
+
+$$
+\E_\theta \left[ \frac{\partial}{\partial \theta_j} \log f(x; \theta) \cdot \frac{\partial}{\partial \theta_l} \log f(x; \theta) \right]
+    = -  \E_\theta \left[ \frac{\partial^2}{\partial \theta_j \partial \theta_l} \log f(x; \theta) \right],
+$$
+
+and it completes the proof.
+:::
+
+::: {.remark}
+1. Score function $S(\theta)$ and information $I(\theta)$ for i.i.d. $X_1, \dots, X_n$.
+
+   Let $l_n(\theta) \coloneqq \sum_{i=1}^n \log f(X_i; \theta)$, and define $S_n(\theta; \mathbb{X})$ as
+
+   $$
+   S_n(\theta; \mathbb{X}) \coloneqq \sum_{i=1}^n \nabla_\theta \log f(X_i; \theta),
+   $$
+
+   and define $I_n(\theta)$ as
+
+   $$
+   I_n(\theta) \coloneqq \Var_\theta (S_n(\theta; \mathbb{X})).
+   $$
+
+   Then, $\E [S_n(\theta; \mathbb{X})] = 0$ and $I_n(\theta) = n I(\theta)$. We write $S_n(\theta)$ for $S_n(\theta; \mathbb{X})$ when there is no ambiguity.
+
+2. Asymptotic Properties of $S(\theta)$.
+
+   For a fixed $\theta \in \Theta$, a score function $S(\theta) = \nabla_\theta \log f(X; \theta)$ can be considered as a random vector. When $X_1, \dots, X_n$ are i.i.d.,
+
+   $$
+   Y_i \coloneqq \nabla_\theta \log f(X_i; \theta), \qquad i = 1, \dots, n,
+   $$
+
+   are also i.i.d. By differentiating the log-likelihood function $l_n(\theta)$ defined above, we have
+
+   $$
+   \nabla_\theta \, l_n(\theta) = \sum_{i=1}^n \nabla_\theta \log f(x_i; \theta) = \sum_{i=1}^n Y_i.
+   $$
+
+   Since $\E |Y_i|^2 < \infty$ by the regularity condition (*R5*), we can apply the strong law of large numbers (SLLN) or the central limit theorem (CLT). That is, for $\overline Y_n \coloneqq n^{-1} \sum_{i=1}^n Y_i$,
+
+   $$
+   \overline Y_n \xrightarrow{a.s.} \E_\theta Y_1 = 0, \qquad
+   \sqrt{n} \, \overline Y_n \xrightarrow{d} Z, Z \sim N(0, I(\theta)).
+   $$
+
+   This result is the basis of the MLE-based statistical testing, score test (a.k.a. Rao test). We will discuss the asymptotic properties related to MLE more precisely later in the note.
+:::
+
+::: {#thm-info-ineq-1d}
+## Information Inequality in $\mathbb{R}$
+Assume the regularity conditions *R0 - R5*. Let $\theta \in \Theta \subset \mathbb{R}$ and $g: \Theta \to \mathbb{R}$. Let $\hat g = \hat g(\mathbb{X})$ be an estimator of $g = g(\theta)$. Then, for the variance of the estimator $\hat g$ holds
+
+$$
+\Var_\theta (\hat g(\mathbb{X})) \geq \frac{\{m'_{\hat g}(\theta)\}^2}{I_n(\theta)},
+$$
+
+where $m_{\hat g}(\theta) = \E_\theta[\hat g(\mathbb{X})]$ and $I_n(\theta) = n I(\theta)$. The lower bound is commonly called as the Cramér-Rao lower bound (CRLB). When $g(\theta) = \theta$ and $\hat g$ is unbiased, it reduces to
+
+$$
+\Var_\theta (\hat g(\mathbb{X})) \geq \frac{1}{I_n(\theta)}.
+$$
+:::
+
+::: {.proof}
+The expectation of $\hat g$ can be written as
+
+$$
+\begin{aligned}
+    m_{\hat g}(\theta)
+        = \E_\theta[\hat g(\mathbb{X})]
+        = \int_{\mathcal{X}^n} \hat g(x) \, d P_\theta^n(x)
+        = \int_{\mathcal{X}^n} \hat g(x) p_\theta^{(n)}(x) \, d \mu(x),
+\end{aligned}
+$$
+
+where $p_\theta^{(n)} = dP_\theta^n / d\mu$ is a density of $\mathbb{X}$. By differentiating with respect to $\theta$, it follows
+
+$$
+\begin{aligned}
+    m_{\hat g}'(\theta)
+        &= \int_{\mathcal{X}^n} \hat g(x) \frac{\partial}{\partial \theta} p_\theta^{(n)}(x) \, d \mu(x) \\
+        &= \int_{\mathcal{X}^n} \hat g(x) S_n(\theta; x) p_\theta^{(n)}(x) \, d \mu(x) \\
+        &= \E_\theta [\hat g(\mathbb{X}) S_n(\theta; \mathbb{X})].
+\end{aligned}
+$$
+
+It holds that
+
+$$
+\mathrm{Cov}_\theta (\hat g (\mathbb{X}), S_n(\theta; \mathbb{X}))
+    = \E_\theta [\{\hat g(\mathbb{X}) - m_{\hat g}(\theta)\} \cdot S_n(\theta; \mathbb{X})] = m_{\hat g}'(\theta),
+$$
+
+by the zero mean property. Also, the Cauchy-Schwarz inequality implies that
+
+$$
+\{m_{\hat g}'(\theta)\}^2 = \mathrm{Cov}_\theta (\hat g (\mathbb{X}), S_n(\theta; \mathbb{X}))^2 \leq \Var_\theta(\hat g (\mathbb{X})) \Var_\theta(S_n(\theta; \mathbb{X})).
+$$
+
+Therefore
+
+$$
+\Var_\theta(\hat g(\mathbb{X})) \geq \frac{\{m_{\hat g}'(\theta)\}^2}{I_n(\theta)}.
+$$
+
+When $g(\theta) = \theta$ and $\hat g$ is unbiased, $m_{\hat g}'(\theta) = 1$ and it completes the proof.
+:::
+
+::: {.remark}
+To handle the multivariate cases, we organize some notations. For random vectors $U$ and $V$ taking values in $\mathbb{R}^{m \times 1}$ and $\mathbb{R}^{k \times 1}$, respectively, we denote the covariance matrix as
+
+$$
+\Var(U) \coloneqq \E[(U - \E U)(U - \E U)^\top], \quad
+\Var(V) \coloneqq \E[(V - \E V)(V - \E V)^\top].
+$$
+
+We denote the cross-covariance matrix as
+
+$$
+\mathrm{Cov}(U, V) \coloneqq \E[(U - \E U)(V - \E V)^\top].
+$$
+:::
+
+::: {#lem-cov-ineq}
+Let $U$ and $V$ be random vectors taking values in $\mathbb{R}^{m \times 1}$ and $\mathbb{R}^{k \times 1}$, respectively. Suppose $\Var(U), \Var(V)$ are finite, and $\Var(V)$ is positive definite. Then, it holds
+
+$$
+\Var(U) \succeq \mathrm{Cov}(U, V) \Var(V)^{-1} \mathrm{Cov}(V, U).
+$$
+:::
+
+::: {.proof}
+For any $A \in \mathbb{R}^{m \times k}$, it holds
+
+$$
+\Var(U - AV) \succeq 0.
+$$
+
+Then, it follows that
+
+$$
+    \Var(U - AV) = \Var(U) - A \mathrm{Cov}(V, U) - \mathrm{Cov}(U, V) A^\top + A \Var (V) A^\top \succeq 0.
+$$
+
+By letting $A = \mathrm{Cov}(U, V) \Var(V)^{-1}$, it completes the proof.
+:::
+
+::: {#thm-info-ineq-kd}
+## Information Inequality in $\mathbb{R}^k$
+Assume the regularity conditions *R0 - R5*. Let $\theta \in \Theta \subset \mathbb{R}^k$ and $g: \Theta \to \mathbb{R}^m$. Let $\hat g = \hat g(\mathbb{X})$ be an estimator of $g = g(\theta)$. Then, for the variance of the estimator $\hat g$ holds
+
+$$
+\Var_\theta(\hat g (\mathbb{X})) \succeq
+    D_\theta m_{\hat g}(\theta) I_n(\theta)^{-1} D_\theta m_{\hat g}(\theta)^\top.
+$$
+
+The lower bound is commonly called as the Cramér-Rao lower bound (CRLB). When $g(\theta) = \theta$ and $\hat g$ is unbiased, it reduces to
+
+$$
+\Var_\theta (\hat g(\mathbb{X})) \succeq I_n(\theta)^{-1}.
+$$
+:::
+
+::: {.proof}
+The expectation of $\hat g$ can be written as
+
+$$
+\begin{aligned}
+    m_{\hat g}(\theta)
+        = \E_\theta[\hat g(\mathbb{X})]
+        = \int_{\mathcal{X}^n} \hat g(x) \, d P_\theta^n(x)
+        = \int_{\mathcal{X}^n} \hat g(x) p_\theta^{(n)}(x) \, d \mu(x),
+\end{aligned}
+$$
+
+where $p_\theta^{(n)} = dP_\theta^n / d\mu$ is a density of $\mathbb{X}$. By differentiating with respect to $\theta$, it follows
+
+$$
+\begin{aligned}
+    D_\theta m_{\hat g}(\theta)
+        &= \int_{\mathcal{X}^n} \hat g(x) D_\theta p_\theta^{(n)}(x) \, d \mu(x) \\
+        &= \int_{\mathcal{X}^n} \hat g(x) S_n(\theta; x)^\top p_\theta^{(n)}(x) \, d \mu(x) \\
+        &= \E_\theta [\hat g(\mathbb{X}) S_n(\theta; \mathbb{X})^\top].
+\end{aligned}
+$$
+
+Note that $\hat g(x) \in \mathbb{R}^{m \times 1}$ and $S_n(\theta; x)^\top \in \mathbb{R}^{1 \times k}$ for $x \in \mathcal{X}^n$, and thus $D_\theta m_{\hat g}(\theta)$ is a $m \times k$ matrix. Then, it holds that
+
+$$
+\mathrm{Cov}_\theta (\hat g (\mathbb{X}), S_n(\theta; \mathbb{X}))
+    = \E_\theta [\{\hat g(\mathbb{X}) - m_{\hat g}(\theta)\} S_n(\theta; \mathbb{X})^\top] = D_\theta m_{\hat g}(\theta),
+$$
+
+by the zero mean property. By letting $U = \hat g(\mathbb{X})$ and $V = S_n(\theta; \mathbb{X})$, the lemma implies that
+
+$$
+\Var_\theta(\hat g (\mathbb{X})) \succeq
+    D_\theta m_{\hat g}(\theta) I_n(\theta)^{-1} D_\theta m_{\hat g}(\theta)^\top.
+$$
+
+When $g(\theta) = \theta$ and $\hat g$ is unbiased, $D_\theta m_{\hat g}(\theta) = I^{k \times k}$ and it completes the proof.
+:::
+
+## References 
+
+- Casella, G., & Berger, R. L. (2002). Statistical inference (2nd ed.). Duxbury.
+- 김우철. 2021. 『수리통계학』. 서울: 민영사.

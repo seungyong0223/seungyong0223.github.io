@@ -9,6 +9,7 @@ image: images/thumbnail.png     # 카드 썸네일 (graphic abstract 등). 없�
 # 분야 카테고리는 폴더의 _metadata.yml이 자동으로 붙임 (JournalReviews → Journal Review)
 # 세부 태그가 필요할 때만 주석 해제 → 자동 카테고리에 추가로 붙음
 # categories: [Causal Inference, DML]
+# lang: ko                      # 한국어 글이면 주석 해제 (UI 라벨·줄바꿈이 한국어 기준으로)
 draft: true                     # 공개할 때 이 줄 삭제
 ---
 
